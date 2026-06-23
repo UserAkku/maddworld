@@ -1,0 +1,96 @@
+import type { PortfolioImage, PortfolioVideo } from '@/types';
+
+// TODO: Replace these deliberately neutral cards with real Maddworld case-study assets.
+export const portfolioImages: PortfolioImage[] = [
+  {
+    id: 'image-1',
+    title: 'Learning, made louder',
+    category: 'edtech',
+    imageUrl: '/portfolio/images/placeholder-1.jpg',
+    serviceType: 'graphics',
+    tags: ['Campaign', 'Social'],
+  },
+  {
+    id: 'image-2',
+    title: 'Money has momentum',
+    category: 'finance',
+    imageUrl: '/portfolio/images/placeholder-2.jpg',
+    serviceType: 'graphics',
+    tags: ['Identity', 'Campaign'],
+  },
+  {
+    id: 'image-3',
+    title: 'Care, in full colour',
+    category: 'healthcare',
+    imageUrl: '/portfolio/images/placeholder-3.jpg',
+    serviceType: 'photography',
+    tags: ['Product', 'Social'],
+  },
+  {
+    id: 'image-4',
+    title: 'The shape of now',
+    category: 'fashion',
+    imageUrl: '/portfolio/images/placeholder-4.jpg',
+    serviceType: 'photography',
+    tags: ['Editorial', 'Lifestyle'],
+  },
+  {
+    id: 'image-5',
+    title: 'Made to savour',
+    category: 'food',
+    imageUrl: '/portfolio/images/placeholder-5.jpg',
+    serviceType: 'photography',
+    tags: ['Product', 'Campaign'],
+  },
+  {
+    id: 'image-6',
+    title: 'A place with presence',
+    category: 'real-estate',
+    imageUrl: '/portfolio/images/placeholder-6.jpg',
+    serviceType: 'graphics',
+    tags: ['Branding', 'Digital'],
+  },
+];
+
+export const portfolioVideos: PortfolioVideo[] = [
+  {
+    id: 'video-1',
+    title: 'A better way to learn',
+    category: 'edtech',
+    thumbnailUrl: '/portfolio/videos/placeholder-1.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=ax5bndrPga4',
+    format: 'short-form',
+    duration: '00:29',
+    tags: ['Reel', 'Motion'],
+  },
+  {
+    id: 'video-2',
+    title: 'Built for the next move',
+    category: 'finance',
+    thumbnailUrl: '/portfolio/videos/placeholder-2.jpg',
+    videoUrl: '',
+    format: 'short-form',
+    duration: '00:42',
+    tags: ['Social', 'Edit'],
+  },
+  {
+    id: 'video-3',
+    title: 'Future of everyday care',
+    category: 'healthcare',
+    thumbnailUrl: '/portfolio/videos/placeholder-3.jpg',
+    videoUrl: '',
+    format: 'long-form',
+    duration: '03:16',
+    tags: ['Brand film', 'Edit'],
+  },
+  {
+    id: 'video-4',
+    title: 'From soil to shelf',
+    category: 'food',
+    thumbnailUrl: '/portfolio/videos/placeholder-4.jpg',
+    videoUrl: '',
+    format: 'long-form',
+    duration: '04:08',
+    tags: ['Product', 'Story'],
+  },
+];
