@@ -25,8 +25,8 @@ const milestones = [
 ];
 const stats = [
   ['2022', 'Year Founded'],
-  ['50+', 'Projects Completed'],
-  ['20+', 'Brands Worked With'],
+  ['200+', 'Projects Completed'],
+  ['100+', 'Brands Worked With'],
   ['3', 'Core Service Pillars'],
 ];
 

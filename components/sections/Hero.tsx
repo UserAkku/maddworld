@@ -79,11 +79,11 @@ function Frames() {
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const words = ['We Make', 'Ideas', 'Win.'];
+  const words = ["We Don't Make", 'Content. We', 'Create Brand', 'Obsessions.'];
   const stats = [
     { value: 3, suffix: '+', label: 'Years Active' },
-    { value: 50, suffix: '+', label: 'Projects Delivered' },
-    { value: 20, suffix: '+', label: 'Brands Served' },
+    { value: 200, suffix: '+', label: 'Projects Delivered' },
+    { value: 100, suffix: '+', label: 'Brands Served' },
   ];
   return (
     <section id="hero" className="scroll-mt-20 pt-[72px]">
@@ -97,7 +97,7 @@ export function Hero() {
           >
             CREATIVE AGENCY · EST. 2022
           </motion.p>
-          <h1 className="mt-6 font-display text-6xl font-extrabold leading-[0.85] tracking-[-0.08em] sm:text-7xl lg:text-8xl">
+          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
             {words.map((word, index) => (
               <motion.span
                 key={word}
@@ -108,7 +108,7 @@ export function Hero() {
                   delay: 0.15 + index * 0.15,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={index === 1 ? 'block italic font-normal' : 'block'}
+                className="block"
               >
                 {word}
               </motion.span>
@@ -118,10 +118,9 @@ export function Hero() {
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.65 }}
-            className="mt-8 max-w-xl text-lg font-light leading-relaxed text-text-secondary"
+            className="mt-8 max-w-xl text-base font-light leading-relaxed text-text-secondary"
           >
-            Maddworld is a full-service creative studio crafting videos, graphics, and
-            content that converts - for brands that want to stand out.
+            In a world flooded with content, attention has become the rarest currency. We create cinematic visuals, strategic storytelling, and high-impact content designed to make brands impossible to ignore. From premium product films to social-first campaigns, every frame is crafted to elevate perception, build trust, and drive results.
           </motion.p>
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 12 }}

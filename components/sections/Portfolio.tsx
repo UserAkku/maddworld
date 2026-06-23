@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Clapperboard, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -222,7 +224,17 @@ function ImageLightbox({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="relative aspect-[4/3] max-h-[80svh] overflow-hidden">
-              <PlaceholderVisual index={index} />
+              {item.imageUrl.includes('placeholder') ? (
+                <PlaceholderVisual index={index} />
+              ) : (
+                <Image
+                  src={item.imageUrl}
+                  alt={item.title}
+                  fill
+                  className="object-contain bg-black"
+                  sizes="(max-width: 1024px) 100vw, 80vw"
+                />
+              )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 p-6 text-white">
                 <p className="font-mono text-[10px] uppercase tracking-wider">
                   {categoryName(item.category)}

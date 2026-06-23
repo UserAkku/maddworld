@@ -3,13 +3,12 @@ import { cn } from '@/lib/utils';
 
 const labels: Record<PortfolioCategory, string> = {
   all: 'All',
-  edtech: 'Edtech',
-  finance: 'Finance',
-  healthcare: 'Healthcare',
-  fashion: 'Fashion',
-  food: 'Food',
-  'real-estate': 'Real Estate',
+  brand: 'Brand',
+  marketing: 'Marketing',
   lifestyle: 'Lifestyle',
+  interior: 'Interior',
+  food: 'Food',
+  edtech: 'Edtech',
 };
 
 export const categories = Object.keys(labels) as PortfolioCategory[];

@@ -10,13 +10,12 @@ export interface Service {
 
 export type PortfolioCategory =
   | 'all'
-  | 'edtech'
-  | 'finance'
-  | 'healthcare'
-  | 'fashion'
+  | 'brand'
+  | 'marketing'
+  | 'lifestyle'
+  | 'interior'
   | 'food'
-  | 'real-estate'
-  | 'lifestyle';
+  | 'edtech';
 
 export type VideoFormat = 'short-form' | 'long-form';
 

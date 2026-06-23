@@ -15,7 +15,7 @@ const config: Config = {
         border: 'var(--border)',
       },
       fontFamily: {
-        display: ['var(--font-syne)', 'Arial', 'sans-serif'],
+        display: ['var(--font-outfit)', 'sans-serif'],
         body: ['var(--font-inter)', 'Arial', 'sans-serif'],
         mono: ['var(--font-space-mono)', 'monospace'],
       },

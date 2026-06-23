@@ -24,10 +24,10 @@ const contacts = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hello@maddworld.in',
-    href: 'mailto:hello@maddworld.in',
+    value: 'Development@madworldd.com',
+    href: 'mailto:Development@madworldd.com',
   },
-  { icon: Phone, label: 'Phone', value: '+91 00000 00000', href: 'tel:+910000000000' },
+  { icon: Phone, label: 'Phone', value: '+91 84293 96923', href: 'tel:+918429396923' },
   { icon: MapPin, label: 'Location', value: 'India' },
 ];
 const socials = [
@@ -49,20 +49,29 @@ export function Contact() {
   const submit = async (values: ContactFormValues) => {
     setFormError('');
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+          name: values.name,
+          email: values.email,
+          phone: values.phone ?? '',
+          message: values.message,
+          subject: `New Inquiry from ${values.name} - Maddworld Website`,
+        }),
       });
-      if (!response.ok) throw new Error('Unable to send message');
+      const data = await response.json();
+      if (!data.success) throw new Error('Web3Forms error');
       setSent(true);
       reset();
     } catch {
       setFormError(
-        'Something went wrong. Please email us directly at hello@maddworld.in',
+        'Something went wrong. Please email us directly at Development@madworldd.com',
       );
     }
   };
+
   return (
     <section
       id="contact"

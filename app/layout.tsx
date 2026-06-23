@@ -1,16 +1,32 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Mono, Syne } from 'next/font/google';
+import { Inter, Space_Mono, Outfit } from 'next/font/google';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const syne = Syne({ subsets: ['latin'], variable: '--font-syne', display: 'swap' });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: true,
+  fallback: ['system-ui', 'Arial', 'sans-serif'],
+});
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-outfit',
+  display: 'swap',
+  preload: true,
+  weight: ['400', '500', '600', '700', '800', '900'],
+  fallback: ['system-ui', 'sans-serif'],
+});
 const spaceMono = Space_Mono({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-space-mono',
   display: 'swap',
+  preload: true,
+  fallback: ['Courier New', 'monospace'],
 });
+
 
 const title = 'Maddworld - Where Ideas Win | Creative Agency';
 const description =
@@ -73,8 +89,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${syne.variable} ${spaceMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${outfit.variable} ${spaceMono.variable}`}>
+      <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
         </ThemeProvider>
