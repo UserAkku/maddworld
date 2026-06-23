@@ -87,11 +87,12 @@ export function Portfolio() {
           ))}
         </div>
         {tab === 'images' && (
-          <div className="mt-7 inline-flex rounded-full border border-border p-1">
+          <div className="mt-7 inline-flex rounded-full border border-border p-1" role="tablist">
             {(['poster', 'carousel'] as ImageFormat[]).map((item) => (
               <button
                 key={item}
                 type="button"
+                role="tab"
                 aria-selected={imageFormat === item}
                 onClick={() => setImageFormat(item)}
                 className={`min-h-8 rounded-full px-4 text-xs font-medium uppercase tracking-[0.1em] transition ${imageFormat === item ? 'bg-bg-primary text-text-primary' : 'text-text-secondary hover:text-text-primary'}`}
@@ -102,11 +103,12 @@ export function Portfolio() {
           </div>
         )}
         {tab === 'videos' && (
-          <div className="mt-7 inline-flex rounded-full border border-border p-1">
+          <div className="mt-7 inline-flex rounded-full border border-border p-1" role="tablist">
             {(['short-form', 'long-form'] as VideoFormat[]).map((item) => (
               <button
                 key={item}
                 type="button"
+                role="tab"
                 aria-selected={format === item}
                 onClick={() => setFormat(item)}
                 className={`min-h-8 rounded-full px-4 text-xs font-medium uppercase tracking-[0.1em] transition ${format === item ? 'bg-bg-primary text-text-primary' : 'text-text-secondary hover:text-text-primary'}`}

@@ -9,6 +9,7 @@ const labels: Record<PortfolioCategory, string> = {
   interior: 'Interior',
   food: 'Food',
   edtech: 'Edtech',
+  healthcare: 'Healthcare',
 };
 
 export const categories = Object.keys(labels) as PortfolioCategory[];

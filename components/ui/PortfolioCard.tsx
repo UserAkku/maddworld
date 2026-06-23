@@ -15,11 +15,13 @@ export function PortfolioCard({
 }) {
   const isPlaceholder = item.imageUrl.includes('placeholder');
   const height =
-    index % 3 === 1
-      ? 'aspect-[4/5]'
-      : index % 3 === 2
-        ? 'aspect-[5/4]'
-        : 'aspect-[3/4]';
+    item.format === 'carousel'
+      ? 'aspect-[3/4]'
+      : index % 3 === 1
+        ? 'aspect-[4/5]'
+        : index % 3 === 2
+          ? 'aspect-[5/4]'
+          : 'aspect-[3/4]';
   return (
     <button
       type="button"

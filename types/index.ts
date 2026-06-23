@@ -15,7 +15,8 @@ export type PortfolioCategory =
   | 'lifestyle'
   | 'interior'
   | 'food'
-  | 'edtech';
+  | 'edtech'
+  | 'healthcare';
 
 export type VideoFormat = 'short-form' | 'long-form';
 
