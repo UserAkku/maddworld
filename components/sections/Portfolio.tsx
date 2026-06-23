@@ -11,6 +11,7 @@ import type {
   PortfolioImage,
   PortfolioVideo,
   VideoFormat,
+  ImageFormat,
 } from '@/types';
 import { CategoryFilter, categoryName } from '@/components/ui/CategoryFilter';
 import { PlaceholderVisual, PortfolioCard } from '@/components/ui/PortfolioCard';
@@ -23,14 +24,15 @@ export function Portfolio() {
   const [tab, setTab] = useState<Tab>('images');
   const [category, setCategory] = useState<PortfolioCategory>('all');
   const [format, setFormat] = useState<VideoFormat>('short-form');
+  const [imageFormat, setImageFormat] = useState<ImageFormat>('poster');
   const [imageOpen, setImageOpen] = useState<number | null>(null);
   const [videoOpen, setVideoOpen] = useState<PortfolioVideo | null>(null);
   const images = useMemo(
     () =>
       portfolioImages.filter(
-        (item) => category === 'all' || item.category === category,
+        (item) => item.format === imageFormat && (category === 'all' || item.category === category),
       ),
-    [category],
+    [category, imageFormat],
   );
   const videos = useMemo(
     () =>
@@ -47,18 +49,10 @@ export function Portfolio() {
         setImageOpen(null);
         setVideoOpen(null);
       }
-      if (imageOpen !== null && event.key === 'ArrowLeft')
-        setImageOpen((current) =>
-          current === null ? null : (current - 1 + images.length) % images.length,
-        );
-      if (imageOpen !== null && event.key === 'ArrowRight')
-        setImageOpen((current) =>
-          current === null ? null : (current + 1) % images.length,
-        );
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [imageOpen, images.length]);
+  }, []);
 
   useEffect(() => {
     setImageOpen(null);
@@ -92,14 +86,30 @@ export function Portfolio() {
             </button>
           ))}
         </div>
+        {tab === 'images' && (
+          <div className="mt-7 inline-flex rounded-full border border-border p-1">
+            {(['poster', 'carousel'] as ImageFormat[]).map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-selected={imageFormat === item}
+                onClick={() => setImageFormat(item)}
+                className={`min-h-8 rounded-full px-4 text-xs font-medium uppercase tracking-[0.1em] transition ${imageFormat === item ? 'bg-bg-primary text-text-primary' : 'text-text-secondary hover:text-text-primary'}`}
+              >
+                {item}s
+              </button>
+            ))}
+          </div>
+        )}
         {tab === 'videos' && (
           <div className="mt-7 inline-flex rounded-full border border-border p-1">
             {(['short-form', 'long-form'] as VideoFormat[]).map((item) => (
               <button
                 key={item}
                 type="button"
+                aria-selected={format === item}
                 onClick={() => setFormat(item)}
-                className={`min-h-8 rounded-full px-4 font-mono text-[10px] uppercase tracking-wider transition ${format === item ? 'bg-accent text-bg-primary' : 'text-text-secondary'}`}
+                className={`min-h-8 rounded-full px-4 text-xs font-medium uppercase tracking-[0.1em] transition ${format === item ? 'bg-bg-primary text-text-primary' : 'text-text-secondary hover:text-text-primary'}`}
               >
                 {item.replace('-', ' ')}
               </button>
@@ -203,6 +213,48 @@ function ImageLightbox({
 }) {
   const index = current ?? 0;
   const item = current === null ? null : images[index];
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [current]);
+
+  const isCarousel = item?.format === 'carousel' && item.images && item.images.length > 0;
+  const activeImageUrl = isCarousel ? item!.images![slideIndex] : item?.imageUrl;
+  const totalSlides = isCarousel ? item!.images!.length : images.length;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!item) return;
+      if (event.key === 'ArrowLeft') {
+        if (isCarousel) {
+          setSlideIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+        } else {
+          onChange((index - 1 + totalSlides) % totalSlides);
+        }
+      }
+      if (event.key === 'ArrowRight') {
+        if (isCarousel) {
+          setSlideIndex((prev) => (prev + 1) % totalSlides);
+        } else {
+          onChange((index + 1) % totalSlides);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [item, isCarousel, totalSlides, index, onChange]);
+
+  const handlePrev = () => {
+    if (isCarousel) setSlideIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+    else onChange((index - 1 + totalSlides) % totalSlides);
+  };
+
+  const handleNext = () => {
+    if (isCarousel) setSlideIndex((prev) => (prev + 1) % totalSlides);
+    else onChange((index + 1) % totalSlides);
+  };
+
   return (
     <AnimatePresence>
       {item && (
@@ -224,11 +276,18 @@ function ImageLightbox({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="relative aspect-[4/3] max-h-[80svh] overflow-hidden">
-              {item.imageUrl.includes('placeholder') ? (
+              {activeImageUrl?.includes('placeholder') ? (
                 <PlaceholderVisual index={index} />
+              ) : activeImageUrl?.includes('youtube.com/embed') ? (
+                <iframe
+                  src={activeImageUrl}
+                  className="absolute inset-0 h-full w-full border-0 bg-black"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
               ) : (
                 <Image
-                  src={item.imageUrl}
+                  src={activeImageUrl || ''}
                   alt={item.title}
                   fill
                   className="object-contain bg-black"
@@ -238,6 +297,7 @@ function ImageLightbox({
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 p-6 text-white">
                 <p className="font-mono text-[10px] uppercase tracking-wider">
                   {categoryName(item.category)}
+                  {isCarousel && ` • Slide ${slideIndex + 1} of ${totalSlides}`}
                 </p>
                 <p className="mt-2 font-display text-2xl font-bold">{item.title}</p>
               </div>
@@ -250,21 +310,21 @@ function ImageLightbox({
             >
               <X size={20} />
             </button>
-            {images.length > 1 && (
+            {totalSlides > 1 && (
               <>
                 <button
                   type="button"
-                  onClick={() => onChange((index - 1 + images.length) % images.length)}
+                  onClick={handlePrev}
                   className="absolute left-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm"
-                  aria-label="Previous image"
+                  aria-label={isCarousel ? "Previous slide" : "Previous image"}
                 >
                   <ChevronLeft />
                 </button>
                 <button
                   type="button"
-                  onClick={() => onChange((index + 1) % images.length)}
+                  onClick={handleNext}
                   className="absolute right-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm"
-                  aria-label="Next image"
+                  aria-label={isCarousel ? "Next slide" : "Next image"}
                 >
                   <ChevronRight />
                 </button>

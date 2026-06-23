@@ -87,7 +87,7 @@ export function Hero() {
   ];
   return (
     <section id="hero" className="scroll-mt-20 pt-[72px]">
-      <div className="container-page grid min-h-[calc(100svh-72px)] items-center gap-12 py-16 md:grid-cols-5 md:py-20">
+      <div className="container-page grid min-h-[calc(100svh-72px)] items-center gap-8 py-10 md:grid-cols-5 md:py-12 lg:gap-12">
         <div className="md:col-span-3">
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -97,7 +97,7 @@ export function Hero() {
           >
             CREATIVE AGENCY · EST. 2022
           </motion.p>
-          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
             {words.map((word, index) => (
               <motion.span
                 key={word}
@@ -118,7 +118,7 @@ export function Hero() {
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.65 }}
-            className="mt-8 max-w-xl text-base font-light leading-relaxed text-text-secondary"
+            className="mt-6 max-w-xl text-base font-light leading-relaxed text-text-secondary"
           >
             In a world flooded with content, attention has become the rarest currency. We create cinematic visuals, strategic storytelling, and high-impact content designed to make brands impossible to ignore. From premium product films to social-first campaigns, every frame is crafted to elevate perception, build trust, and drive results.
           </motion.p>
@@ -126,7 +126,7 @@ export function Hero() {
             initial={reduced ? false : { opacity: 0, y: 12 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8 }}
-            className="mt-10 flex flex-wrap gap-3"
+            className="mt-8 flex flex-wrap gap-3"
           >
             <Button href="#portfolio">
               See Our Work <ArrowDownRight size={16} className="ml-1" />
@@ -135,7 +135,7 @@ export function Hero() {
               Get In Touch
             </Button>
           </motion.div>
-          <div className="mt-14 flex flex-wrap gap-x-10 gap-y-5 sm:mt-16">
+          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5 sm:mt-12">
             {stats.map((stat) => (
               <div key={stat.label}>
                 <p className="font-display text-4xl font-bold tracking-[-0.06em]">

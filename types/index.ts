@@ -19,11 +19,15 @@ export type PortfolioCategory =
 
 export type VideoFormat = 'short-form' | 'long-form';
 
+export type ImageFormat = 'poster' | 'carousel';
+
 export interface PortfolioImage {
   id: string;
   title: string;
   category: PortfolioCategory;
   imageUrl: string;
+  format: ImageFormat;
+  images?: string[];
   serviceType: 'graphics' | 'photography';
   tags: string[];
 }
