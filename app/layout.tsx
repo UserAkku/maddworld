@@ -1,103 +1,50 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Mono, Outfit } from 'next/font/google';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { Bebas_Neue, Syne, Space_Grotesk } from 'next/font/google';
+import RootProviders from '@/components/layout/RootProviders';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  preload: true,
-  fallback: ['system-ui', 'Arial', 'sans-serif'],
-});
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  display: 'swap',
-  preload: true,
-  weight: ['400', '500', '600', '700', '800', '900'],
-  fallback: ['system-ui', 'sans-serif'],
-});
-const spaceMono = Space_Mono({
+const bebas = Bebas_Neue({
   weight: '400',
   subsets: ['latin'],
-  variable: '--font-space-mono',
+  variable: '--font-bebas',
   display: 'swap',
-  preload: true,
-  fallback: ['Courier New', 'monospace'],
 });
 
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+});
 
-const title = 'Maddworld - Where Ideas Win | Creative Agency';
-const description =
-  'Maddworld is a full-service creative agency offering video editing, motion graphics, graphic design, UGC content, and product photography for brands that want to stand out. Est. 2022.';
+const space = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space',
+  display: 'swap',
+});
+
+const title = 'MADDWORLD | WHERE IDEAS WIN';
+const description = 'End-to-end marketing and technology agency. We build ideas that win.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://maddworld.in'),
   title,
   description,
-  keywords: [
-    'creative agency',
-    'video editing',
-    'motion graphics',
-    'graphic design',
-    'UGC content',
-    'product photography',
-    'social media creatives',
-    'Reels editing',
-    'YouTube editing',
-    'brand identity',
-    'maddworld',
-  ],
+  keywords: ['creative agency', 'marketing', 'development', 'branding', 'maddworld'],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
-  openGraph: {
-    title,
-    description,
-    type: 'website',
-    url: '/',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Maddworld - Where Ideas Win',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: ['/og-image.png'],
-  },
 };
 
-export const viewport: Viewport = { themeColor: '#0A0A0A' };
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Maddworld',
-  description,
-  foundingDate: '2022',
-  url: 'https://maddworld.in',
-  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service' },
-};
+export const viewport: Viewport = { themeColor: '#000000' };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${outfit.variable} ${spaceMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bebas.variable} ${syne.variable} ${space.variable}`}>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <RootProviders>
           {children}
-        </ThemeProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        </RootProviders>
       </body>
     </html>
   );

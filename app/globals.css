@@ -2,161 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary: #fafafa;
-  --bg-secondary: #f0f0f0;
-  --bg-tertiary: #e5e5e5;
-  --text-primary: #0a0a0a;
-  --text-secondary: #555555;
-  --accent: #000000;
-  --border: #d5d5d5;
-}
-
-.dark {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-tertiary: #1a1a1a;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a0a0a0;
-  --accent: #ffffff;
-  --border: #2a2a2a;
-}
-
-* {
-  border-color: var(--border);
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg-primary);
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { cursor: none; overflow-x: hidden; }
 body {
-  min-width: 320px;
-  overflow-x: hidden;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-inter), Arial, sans-serif;
-  transition:
-    background-color 300ms ease,
-    color 300ms ease;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-space), sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-outfit), sans-serif;
+/* Blueprint grid pattern — reusable via className */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-
-::selection {
-  background: var(--accent);
-  color: var(--bg-primary);
+/* Glitch text keyframes */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  20% { clip-path: inset(40% 0 50% 0); transform: translate(3px, 0); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(-2px, 0); }
+  60% { clip-path: inset(20% 0 70% 0); transform: translate(2px, 0); }
+  80% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, 0); }
+}
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(80% 0 5% 0); transform: translate(3px, 0); opacity: 0.7; }
+  20% { clip-path: inset(10% 0 80% 0); transform: translate(-3px, 0); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); }
+  60% { clip-path: inset(30% 0 60% 0); transform: translate(-2px, 0); }
+  80% { clip-path: inset(0% 0 95% 0); transform: translate(1px, 0); }
 }
 
-button,
-a,
-input,
-textarea {
-  -webkit-tap-highlight-color: transparent;
-}
+/* Scroll-triggered word reveal */
+.word-reveal-wrap { overflow: hidden; display: inline-block; }
 
-button,
-a,
-label[for] {
-  cursor: pointer;
+/* Marquee */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-
-.container-page {
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
-
-@media (min-width: 768px) {
-  .container-page {
-    padding-inline: 3rem;
-  }
-}
-
-.nav-link {
-  position: relative;
-  padding-block: 0.5rem;
-}
-
-.nav-link::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  content: '';
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 180ms ease;
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-  transform: scaleX(1);
-}
-
-.input-line {
-  position: relative;
-  border-bottom: 1px solid var(--border);
-}
-
-.input-line::after {
-  position: absolute;
-  right: 50%;
-  bottom: -1px;
-  left: 50%;
-  height: 2px;
-  content: '';
-  background: var(--accent);
-  transition:
-    left 200ms ease,
-    right 200ms ease;
-}
-
-.input-line:focus-within::after {
-  right: 0;
-  left: 0;
-}
-
-.input-line.has-error::after {
-  background: #ef4444;
-}
-
-.input-line input,
-.input-line textarea {
-  width: 100%;
-  background: transparent;
-  padding-bottom: 0.75rem;
-  outline: none;
-}
-
-.input-line textarea {
-  resize: vertical;
-}
-
-.card-grid-placeholder {
-  background:
-    radial-gradient(
-      circle at 70% 20%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 25%
-    ),
-    linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+.marquee-left { animation: marquee-left 25s linear infinite; }
+.marquee-right { animation: marquee-right 30s linear infinite; }

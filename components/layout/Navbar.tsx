@@ -1,149 +1,164 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import { ThemeLogo } from '@/components/ui/ThemeLogo';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { useCursorStore } from '@/store/useCursorStore';
 
-const links = [
-  { href: '#hero', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#portfolio', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+const NAV_LINKS = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: 'Work', href: '/work' },
+  { name: 'Achievements', href: '/achievements' },
+  { name: 'Process', href: '/process' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
 ];
 
-export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('hero');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const { setCursorType } = useCursorStore();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = links
-      .map(({ href }) => document.querySelector(href))
-      .filter(Boolean) as Element[];
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 80);
     };
-  }, [menuOpen]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 h-[72px] transition-all duration-300',
-          scrolled && 'border-b border-border bg-bg-primary/80 backdrop-blur-md',
+          "fixed top-0 left-0 right-0 w-full z-[100] transition-all duration-300",
+          scrolled ? "bg-black/90 backdrop-blur-sm border-b border-g1" : "bg-transparent border-transparent"
         )}
       >
-        <nav
-          className="container-page flex h-full items-center justify-between"
-          aria-label="Main navigation"
-        >
-          <Link href="#hero" aria-label="Maddworld home">
-            <ThemeLogo />
-          </Link>
-          <div className="hidden items-center gap-8 md:flex">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'nav-link text-xs font-medium uppercase tracking-[0.12em] text-text-secondary transition-colors hover:text-text-primary',
-                  active === link.href.slice(1) && 'active text-text-primary',
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-          <div className="hidden items-center gap-3 md:flex">
-            <ThemeToggle />
-            <Link
-              href="#contact"
-              className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-medium transition hover:scale-[1.02] hover:bg-bg-secondary"
-            >
-              Let&apos;s Talk
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
-            <button
-              type="button"
-              aria-label="Open navigation menu"
-              onClick={() => setMenuOpen(true)}
-              className="grid h-11 w-11 place-items-center rounded-full border border-border"
-            >
-              <Menu size={20} />
-            </button>
-          </div>
-        </nav>
-      </header>
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[60] flex min-h-screen flex-col bg-bg-primary p-6 md:hidden"
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 h-20 md:h-24 flex items-center justify-between">
+          {/* Logo */}
+          <Link 
+            href="/"
+            className="font-heading font-bold text-white tracking-[0.08em] text-xl md:text-2xl z-[201] relative"
+            onMouseEnter={() => setCursorType('hover')}
+            onMouseLeave={() => setCursorType('default')}
+            onClick={() => setMobileMenuOpen(false)}
           >
-            <div className="flex h-12 items-center justify-between">
-              <ThemeLogo />
-              <button
-                type="button"
-                aria-label="Close navigation menu"
-                onClick={() => setMenuOpen(false)}
-                className="grid h-11 w-11 place-items-center rounded-full border border-border"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div className="flex flex-1 flex-col items-center justify-center gap-7">
-              {links.map((link, index) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 * index + 0.1 }}
+            MADDWORLD
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-8">
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
+              
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={cn(
+                    "relative font-body text-sm tracking-wider uppercase transition-colors duration-200",
+                    isActive ? "text-white" : "text-g4 hover:text-white"
+                  )}
+                  onMouseEnter={() => setCursorType('hover')}
+                  onMouseLeave={() => setCursorType('default')}
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="font-display text-4xl font-bold tracking-[-0.06em]"
+                  {link.name}
+                  {isActive && (
+                    <motion.div
+                      layoutId="navIndicator"
+                      className="absolute -bottom-2 left-0 right-0 h-[2px] bg-white origin-left"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            className="lg:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 z-[201]"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onMouseEnter={() => setCursorType('hover')}
+            onMouseLeave={() => setCursorType('default')}
+            aria-label="Toggle menu"
+          >
+            <motion.div 
+              className="w-8 h-[2px] bg-white rounded-full origin-center"
+              animate={mobileMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div 
+              className="w-8 h-[2px] bg-white rounded-full"
+              animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div 
+              className="w-8 h-[2px] bg-white rounded-full origin-center"
+              animate={mobileMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Full Screen Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="fixed inset-0 z-[200] bg-black blueprint-grid flex flex-col justify-center px-6 md:px-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <nav className="flex flex-col gap-6 mt-20">
+              {NAV_LINKS.map((link, i) => (
+                <div key={link.name} className="overflow-hidden">
+                  <motion.div
+                    initial={{ y: 60, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -30, opacity: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
                   >
-                    {link.label}
-                  </Link>
-                </motion.div>
+                    <Link
+                      href={link.href}
+                      className="font-display text-7xl text-white block hover:text-g4 transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                    <span className="font-body text-xs text-g3 uppercase tracking-widest mt-1 block">
+                      Navigate to {link.name}
+                    </span>
+                  </motion.div>
+                </div>
               ))}
-              <Link
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-4 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg-primary"
-              >
-                Let&apos;s Talk
-              </Link>
-            </div>
+            </nav>
+
+            <motion.div 
+              className="mt-auto mb-12 flex flex-col gap-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+            >
+              <div className="h-[1px] w-full bg-g1" />
+              <div className="flex justify-between items-center font-body text-sm text-g4">
+                <a href="mailto:hello@maddworld.in" className="hover:text-white transition-colors">hello@maddworld.in</a>
+                <div className="flex gap-4">
+                  <a href="#" className="hover:text-white transition-colors">IG</a>
+                  <a href="#" className="hover:text-white transition-colors">LI</a>
+                  <a href="#" className="hover:text-white transition-colors">X</a>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

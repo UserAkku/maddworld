@@ -1,23 +1,20 @@
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
-import { About } from '@/components/sections/About';
-import { Contact } from '@/components/sections/Contact';
-import { Hero } from '@/components/sections/Hero';
-import { Portfolio } from '@/components/sections/Portfolio';
-import { Services } from '@/components/sections/Services';
+import PageTransition from '@/components/layout/PageTransition';
+import Hero from '@/components/sections/home/Hero';
+import MarqueeSection from '@/components/sections/home/MarqueeSection';
+import StatsSection from '@/components/sections/home/StatsSection';
+import WorkTeaser from '@/components/sections/home/WorkTeaser';
+import SplitWorld from '@/components/sections/home/SplitWorld';
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
+    <PageTransition>
+      <div className="flex flex-col w-full bg-black">
         <Hero />
-        <Services />
-        <Portfolio />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+        <MarqueeSection />
+        <StatsSection />
+        <WorkTeaser />
+        <SplitWorld />
+      </div>
+    </PageTransition>
   );
 }
