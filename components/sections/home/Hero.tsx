@@ -1,108 +1,115 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import BlueprintGrid from '@/components/ui/BlueprintGrid';
-import GlitchText from '@/components/ui/GlitchText';
 import MagneticButton from '@/components/ui/MagneticButton';
-import { clipLeft, clipRight, fadeUp } from '@/lib/animations';
 import { useCursorStore } from '@/store/useCursorStore';
 import Link from 'next/link';
+import ParticleText from '@/components/ui/ParticleText';
+
+const PHASES_DESKTOP = [
+  "",
+  "WHERE",
+  "IDEA WINS",
+  "MADDWORLD",
+  "WHERE IDEA WINS"
+];
+
+const PHASES_MOBILE = [
+  "",
+  "WHERE",
+  "IDEA\nWINS",
+  "MADDWORLD",
+  "WHERE\nIDEA\nWINS"
+];
 
 export default function Hero() {
   const { setCursorType } = useCursorStore();
+  const [step, setStep] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize(); // set initial
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (step < PHASES_DESKTOP.length - 1) {
+      // Moderate transition: 500ms initial blank, then 1200ms per word
+      const delay = step === 0 ? 500 : 1200;
+      const timer = setTimeout(() => {
+        setStep(prev => prev + 1);
+      }, delay);
+      return () => clearTimeout(timer);
+    }
+  }, [step]);
+
+  const isFinalStep = step === PHASES_DESKTOP.length - 1;
+
+  const currentText = isMobile ? PHASES_MOBILE[step] : PHASES_DESKTOP[step];
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-black flex items-center">
+    <section className="relative w-full h-screen overflow-hidden bg-black flex flex-col items-center justify-center">
       <BlueprintGrid opacity={0.04} />
 
-      {/* Decorative MW */}
-      <div className="absolute -bottom-10 right-0 pointer-events-none opacity-[0.03] pr-4 md:pr-10">
-        <h1 className="font-display text-[40vw] leading-none text-white select-none">
-          MW
-        </h1>
+
+
+      {/* Eyebrow */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.2 }}
+        className="absolute top-24 md:top-32 w-full px-4 font-body text-[10px] md:text-sm tracking-[0.2em] md:tracking-[0.3em] text-g3 uppercase z-20 text-center"
+      >
+        End-to-End Marketing & Tech Agency
+      </motion.div>
+
+      {/* Particle Text Full Screen Container */}
+      <div className="absolute inset-0 z-10 pointer-events-auto">
+        <ParticleText text={currentText} />
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 w-full relative z-10">
-        
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="font-body text-xs md:text-sm tracking-[0.3em] text-g3 uppercase mb-8"
-        >
-          End-to-End Marketing & Tech Agency
-        </motion.div>
-
-        {/* Main Headline */}
-        <div className="flex flex-col mb-6">
+      {/* CTA Row - Appears on final step */}
+      <AnimatePresence>
+        {isFinalStep && (
           <motion.div
-            variants={clipLeft}
-            initial="initial"
-            animate="animate"
-            className="overflow-hidden"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1 }} // delayed so particles form first
+            className="absolute bottom-20 md:bottom-32 w-full px-6 sm:w-auto flex flex-col sm:flex-row justify-center gap-4 z-20 pointer-events-auto"
           >
-            <h1 className="font-display text-[clamp(80px,15vw,200px)] leading-[0.85] text-white">
-              WHERE
-            </h1>
+            <Link href="/contact" passHref legacyBehavior>
+              <MagneticButton className="w-full sm:w-auto">
+                <a 
+                  className="block w-full sm:w-auto bg-white text-black px-6 py-4 sm:px-8 sm:py-4 font-body font-bold tracking-wider text-xs sm:text-sm uppercase text-center"
+                  onMouseEnter={() => setCursorType('hover')}
+                  onMouseLeave={() => setCursorType('default')}
+                >
+                  Start a Project
+                </a>
+              </MagneticButton>
+            </Link>
+            
+            <Link href="/services" passHref legacyBehavior>
+              <MagneticButton className="w-full sm:w-auto">
+                <a 
+                  className="block w-full sm:w-auto border border-white text-white px-6 py-4 sm:px-8 sm:py-4 font-body font-bold tracking-wider text-xs sm:text-sm uppercase text-center hover:bg-white hover:text-black transition-colors duration-300"
+                  onMouseEnter={() => setCursorType('hover')}
+                  onMouseLeave={() => setCursorType('default')}
+                >
+                  See Our Services
+                </a>
+              </MagneticButton>
+            </Link>
           </motion.div>
-          <motion.div
-            variants={clipRight}
-            initial="initial"
-            animate="animate"
-            className="overflow-hidden"
-          >
-            <h1 className="font-display text-[clamp(80px,15vw,200px)] leading-[0.85] text-white">
-              <GlitchText text="IDEAS WIN" triggerInterval={5000} />
-            </h1>
-          </motion.div>
-        </div>
-
-        {/* Subline */}
-        <motion.div
-          variants={fadeUp}
-          initial="initial"
-          animate="animate"
-          className="font-heading text-g4 tracking-[0.5em] text-sm md:text-md uppercase mb-12"
-        >
-          MADDWORLD
-        </motion.div>
-
-        {/* CTA Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1, staggerChildren: 0.1 }}
-          className="flex flex-col sm:flex-row gap-4"
-        >
-          <Link href="/contact" passHref legacyBehavior>
-            <MagneticButton>
-              <a 
-                className="inline-block bg-white text-black px-8 py-4 font-body font-bold tracking-wider text-sm uppercase text-center"
-                onMouseEnter={() => setCursorType('hover')}
-                onMouseLeave={() => setCursorType('default')}
-              >
-                Start a Project
-              </a>
-            </MagneticButton>
-          </Link>
-          
-          <Link href="/services" passHref legacyBehavior>
-            <MagneticButton>
-              <a 
-                className="inline-block border border-white text-white px-8 py-4 font-body font-bold tracking-wider text-sm uppercase text-center hover:bg-white hover:text-black transition-colors duration-300"
-                onMouseEnter={() => setCursorType('hover')}
-                onMouseLeave={() => setCursorType('default')}
-              >
-                See Our Services
-              </a>
-            </MagneticButton>
-          </Link>
-        </motion.div>
-      </div>
+        )}
+      </AnimatePresence>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 right-8 flex flex-col items-center gap-4 hidden md:flex">
+      <div className="absolute bottom-8 right-8 flex flex-col items-center gap-4 hidden md:flex z-20">
         <span className="font-body text-xs text-g3 tracking-widest uppercase [writing-mode:vertical-rl] rotate-180">
           Scroll
         </span>

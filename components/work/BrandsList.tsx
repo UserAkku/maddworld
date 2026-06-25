@@ -8,6 +8,7 @@ const BRANDS = [
     description:
       "We partnered with Luna to bridge the gap between premium salon experiences and everyday accessibility. Through targeted performance marketing and a frictionless digital storefront, we engineered a D2C growth system that scaled their premium haircare line directly to millions.",
     image: '/portfolio/images/lunaimg.jpeg',
+    objectPosition: 'center 30%',
   },
   {
     number: '02',
