@@ -44,7 +44,7 @@ export default function TeamSection() {
                       alt={member.name} 
                       fill 
                       style={member.imageStyle}
-                      className={`object-cover ${member.imageClass || 'object-center'} grayscale group-hover:grayscale-0 transition-all duration-700`}
+                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                     />
                   </div>
                 ) : (
