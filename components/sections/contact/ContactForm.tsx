@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CONTACT } from '@/lib/constants';
+import { CONTACT, MARKETING_SERVICES, DEVELOPMENT_SERVICES } from '@/lib/constants';
 import { useCursorStore } from '@/store/useCursorStore';
 import { cn } from '@/lib/utils';
 import { Mail, ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -12,26 +12,73 @@ type FormData = {
   name: string;
   email: string;
   company?: string;
-  serviceInterest: string;
+  serviceInterest: string[];
   projectBrief: string;
   budgetRange?: string;
 };
+
+const ALL_SERVICES = [
+  ...MARKETING_SERVICES,
+  ...DEVELOPMENT_SERVICES
+];
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const { setCursorType } = useCursorStore();
 
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
+  const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<FormData>({
+    defaultValues: {
+      serviceInterest: []
+    }
+  });
+
+  const selectedServices = watch('serviceInterest') || [];
+
+  const toggleService = (serviceName: string) => {
+    if (selectedServices.includes(serviceName)) {
+      setValue('serviceInterest', selectedServices.filter(s => s !== serviceName), { shouldValidate: true });
+    } else {
+      setValue('serviceInterest', [...selectedServices, serviceName], { shouldValidate: true });
+    }
+  };
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    // Simulate API call
-    console.log('Form data:', data);
-    // TODO: Connect to Resend API at /api/contact
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSuccess(true);
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "6218e520-aee3-4b47-8915-3cde7e679b5c",
+          subject: "New Project Inquiry from Maddworld Website",
+          from_name: "Maddworld Website",
+          Name: data.name,
+          Email: data.email,
+          Company: data.company || "Not provided",
+          "Services Interested": data.serviceInterest.join(', '),
+          "Project Brief": data.projectBrief,
+          "Budget Range": data.budgetRange || "Not provided"
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setIsSuccess(true);
+      } else {
+        console.error("Form submission failed:", result);
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClasses = "w-full bg-transparent border-none outline-none text-white font-body text-lg py-2 placeholder-[#333] transition-colors focus:border-white";
@@ -85,20 +132,35 @@ export default function ContactForm() {
             </div>
 
             {/* Service Interest */}
-            <div className="relative border-b border-g1 focus-within:border-white transition-colors">
+            <div className="relative border-b border-g1 pb-6">
               <label className={labelClasses}>Service Interest*</label>
-              <select 
-                {...register("serviceInterest", { required: "Please select a service" })}
-                className={cn(inputClasses, "appearance-none bg-black cursor-pointer")}
-                defaultValue=""
-              >
-                <option value="" disabled className="text-[#333]">Select a service</option>
-                <option value="marketing">Marketing Services</option>
-                <option value="development">Development Services</option>
-                <option value="both">Both</option>
-              </select>
+              <div className="flex flex-wrap gap-2 md:gap-3 mt-4">
+                {ALL_SERVICES.map((service) => {
+                  const isSelected = selectedServices.includes(service.name);
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => toggleService(service.name)}
+                      className={cn(
+                        "px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-body transition-colors border",
+                        isSelected 
+                          ? "bg-white text-black border-white font-bold" 
+                          : "bg-transparent text-gray-400 border-g1 hover:border-gray-400 hover:text-white"
+                      )}
+                    >
+                      {service.name}
+                    </button>
+                  );
+                })}
+              </div>
+              <input 
+                type="hidden" 
+                {...register("serviceInterest", { 
+                  validate: v => (v && v.length > 0) || "Please select at least one service" 
+                })} 
+              />
               {errors.serviceInterest && <span className={errorClasses}>{errors.serviceInterest.message}</span>}
-              <div className="absolute right-0 top-8 pointer-events-none text-white">↓</div>
             </div>
 
             {/* Project Brief */}
@@ -187,7 +249,7 @@ export default function ContactForm() {
               REACH US DIRECTLY
             </h3>
 
-            {/* Email */}
+            {/* Email - Development */}
             <a 
               href={`mailto:${CONTACT.email}`}
               className="flex items-center gap-4 text-g4 hover:text-white transition-colors group mb-6"
@@ -195,9 +257,28 @@ export default function ContactForm() {
               onMouseLeave={() => setCursorType('default')}
             >
               <Mail size={20} className="shrink-0" />
-              <span className="font-body text-base md:text-lg border-b border-transparent group-hover:border-white transition-colors pb-1">
-                {CONTACT.email}
-              </span>
+              <div className="flex flex-col">
+                <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1">Development</span>
+                <span className="font-body text-base md:text-lg border-b border-transparent group-hover:border-white transition-colors pb-1">
+                  {CONTACT.email}
+                </span>
+              </div>
+            </a>
+
+            {/* Email - Marketing */}
+            <a 
+              href={`mailto:${CONTACT.marketingEmail}`}
+              className="flex items-center gap-4 text-g4 hover:text-white transition-colors group mb-6"
+              onMouseEnter={() => setCursorType('hover')}
+              onMouseLeave={() => setCursorType('default')}
+            >
+              <Mail size={20} className="shrink-0 opacity-0" /> {/* Hidden icon for alignment */}
+              <div className="flex flex-col">
+                <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1">Marketing & Inquiries</span>
+                <span className="font-body text-base md:text-lg border-b border-transparent group-hover:border-white transition-colors pb-1">
+                  {CONTACT.marketingEmail}
+                </span>
+              </div>
             </a>
 
             {/* WhatsApp */}

@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { name: 'Brands', href: '/brands' },
   { name: 'Achievements', href: '/achievements' },
   { name: 'Process', href: '/process' },
-  { name: 'About', href: '/about' },
+  { name: 'Manifesto', href: '/manifesto' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -116,10 +116,18 @@ export default function Footer() {
             >
               Development@madworldd.com
             </a>
+            <a 
+              href="mailto:Marketing@madworldd.com"
+              className="font-body text-g4 hover:text-white transition-colors text-sm"
+              onMouseEnter={() => setCursorType('hover')}
+              onMouseLeave={() => setCursorType('default')}
+            >
+              Marketing@madworldd.com
+            </a>
             <div className="flex gap-6 mt-4">
-              <a href="#" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>Instagram</a>
-              <a href="#" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>LinkedIn</a>
-              <a href="#" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>Twitter</a>
+              <Link href="/" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>Instagram</Link>
+              <Link href="/" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>LinkedIn</Link>
+              <Link href="/" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>Twitter</Link>
             </div>
           </div>
 

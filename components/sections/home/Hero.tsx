@@ -38,8 +38,8 @@ export default function Hero() {
 
   useEffect(() => {
     if (step < PHASES_DESKTOP.length - 1) {
-      // Moderate transition: 500ms initial blank, then 1200ms per word
-      const delay = step === 0 ? 500 : 1200;
+      // Moderate transition: 500ms initial blank, then 2500ms per word to allow assembly and reading
+      const delay = step === 0 ? 500 : 2500;
       const timer = setTimeout(() => {
         setStep(prev => prev + 1);
       }, delay);
@@ -62,9 +62,9 @@ export default function Hero() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.2 }}
-        className="absolute top-24 md:top-32 w-full px-4 font-body text-[10px] md:text-sm tracking-[0.2em] md:tracking-[0.3em] text-g3 uppercase z-20 text-center"
+        className="absolute top-[20vh] md:top-32 w-full px-4 font-body text-[10px] md:text-sm tracking-[0.2em] md:tracking-[0.3em] text-g3 uppercase z-20 text-center"
       >
-        End-to-End Marketing & Tech Agency
+        Growth-Driven Creative Agency
       </motion.div>
 
       {/* Particle Text Full Screen Container */}

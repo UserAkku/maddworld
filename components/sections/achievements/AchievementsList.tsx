@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 const ACHIEVEMENTS_DATA = [
   {
     number: '01',
-    statement: 'TRANSFORMED 50+ BRANDS ACROSS INDIA',
+    statement: 'TRANSFORMED 100+ BRANDS WORLDWIDE',
     subtext: 'From concept to execution across multiple industries'
   },
   {
@@ -20,7 +20,7 @@ const ACHIEVEMENTS_DATA = [
   },
   {
     number: '04',
-    statement: 'MAINTAINED 100% CLIENT RETENTION RATE',
+    statement: 'MAINTAINED 87% CLIENT RETENTION RATE',
     subtext: 'Our partners stay because the results compound'
   }
 ];

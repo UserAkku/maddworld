@@ -39,14 +39,14 @@ class Particle {
       this.x -= directionX;
       this.y -= directionY;
     } else {
-      // Return to target with spring effect (slower)
+      // Return to target with spring effect (faster for smooth UX on low FPS)
       if (this.x !== this.tx) {
         let dx = this.x - this.tx;
-        this.x -= dx / 25;
+        this.x -= dx / 12;
       }
       if (this.y !== this.ty) {
         let dy = this.y - this.ty;
-        this.y -= dy / 25;
+        this.y -= dy / 12;
       }
     }
   }
@@ -101,6 +101,9 @@ export default function ParticleText({ text }: ParticleTextProps) {
         offCtx.font = `400 ${fontSize}px "Bebas Neue", "Space Grotesk", sans-serif`;
       }
       offCtx.fillStyle = 'white';
+      offCtx.strokeStyle = 'white';
+      // Add extra thickness to the font by stroking it
+      offCtx.lineWidth = isMobile ? 2 : 4;
       offCtx.textAlign = 'center';
       offCtx.textBaseline = 'middle';
       const lineHeight = fontSize * 1.1;
@@ -108,12 +111,14 @@ export default function ParticleText({ text }: ParticleTextProps) {
       const startY = (offscreen.height / 2) - ((lines.length - 1) * lineHeight / 2);
 
       lines.forEach((line, index) => {
-        offCtx.fillText(line, offscreen.width / 2, startY + index * lineHeight);
+        const y = startY + index * lineHeight;
+        offCtx.fillText(line, offscreen.width / 2, y);
+        offCtx.strokeText(line, offscreen.width / 2, y); // Stroke to make it thicker
       });
 
       const textCoordinates = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
       const coords: {x: number, y: number}[] = [];
-      const gap = isMobile ? 3 : 5; // Denser on mobile
+      const gap = isMobile ? 3 : 5; // Denser on mobile to maintain text thickness
 
       for (let y = 0; y < textCoordinates.height; y += gap) {
         for (let x = 0; x < textCoordinates.width; x += gap) {
@@ -133,10 +138,16 @@ export default function ParticleText({ text }: ParticleTextProps) {
       
       targetCoords.forEach((coord, i) => {
         if (i < currentParticles.length) {
-          // Reuse existing particle, but scatter it from surroundings
+          // Reuse existing particle
           const p = currentParticles[i];
-          p.x = Math.random() * canvas.width;
-          p.y = Math.random() * canvas.height;
+          
+          // Scatter only ~20% of particles from surroundings for the visual effect
+          // The rest will smoothly morph from their current position to form the text faster
+          if (Math.random() < 0.2) {
+            p.x = Math.random() * canvas.width;
+            p.y = Math.random() * canvas.height;
+          }
+          
           p.tx = coord.x;
           p.ty = coord.y;
           newParticles.push(p);
