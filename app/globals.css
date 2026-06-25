@@ -11,7 +11,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Blueprint grid pattern — reusable via className */
+/* Blueprint grid pattern - reusable via className */
 .blueprint-grid {
   background-image:
     linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
@@ -41,10 +41,10 @@ body {
 /* Marquee */
 @keyframes marquee-left {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-100%); }
 }
 @keyframes marquee-right {
-  from { transform: translateX(-50%); }
+  from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
 .marquee-left { animation: marquee-left 25s linear infinite; }

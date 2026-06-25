@@ -21,7 +21,7 @@ export default function VideoShowcase() {
         
         <div className="flex flex-col mb-16">
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-white uppercase mb-4">
-            Case Studies & Work
+            Case Studies & Brands
           </h2>
           <p className="font-body text-g3 text-sm">
             Videos coming soon for ongoing projects

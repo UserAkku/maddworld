@@ -118,12 +118,12 @@ function MetricCard({
 }) {
   return (
     <div
-      className={`absolute grid h-48 w-64 content-between rounded-2xl border border-border p-6 shadow-xl animate-bob ${className}`}
+      className={`absolute grid h-36 md:h-48 w-44 md:w-64 content-between rounded-2xl border border-border p-5 md:p-6 shadow-xl animate-bob ${className}`}
     >
       <p className="font-mono text-[10px] tracking-[0.16em] text-text-secondary">
         {metric}
       </p>
-      <p className="font-display text-6xl font-extrabold tracking-[-0.1em]">{value}</p>
+      <p className="font-display text-5xl md:text-6xl font-extrabold tracking-[-0.1em]">{value}</p>
     </div>
   );
 }

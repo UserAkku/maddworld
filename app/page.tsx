@@ -12,8 +12,8 @@ export default function Home() {
         <Hero />
         <MarqueeSection />
         <StatsSection />
-        <WorkTeaser />
         <SplitWorld />
+        <WorkTeaser />
       </div>
     </PageTransition>
   );

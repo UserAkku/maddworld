@@ -38,7 +38,7 @@ export default function CounterNumber({ target, suffix = '', label }: CounterNum
         animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       />
-      <div className="font-display text-7xl md:text-8xl lg:text-9xl text-white leading-none">
+      <div className="font-display text-5xl md:text-8xl lg:text-9xl text-white leading-none">
         {displayValue}{suffix}
       </div>
       <div className="font-body text-xs tracking-[0.3em] text-g3 uppercase mt-4">

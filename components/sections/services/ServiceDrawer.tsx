@@ -50,13 +50,6 @@ export default function ServiceDrawer({ isOpen, onClose, service, category }: Se
                 <X size={24} />
               </button>
 
-              {/* Decorative Number */}
-              <div className="absolute top-8 right-24 pointer-events-none select-none">
-                <span className="font-display text-[120px] leading-none text-g1 opacity-30">
-                  {service.number}
-                </span>
-              </div>
-
               {/* Header Content */}
               <div className="mt-20 md:mt-24 mb-12">
                 <div className="inline-block border border-g1 px-3 py-1 mb-6">

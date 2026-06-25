@@ -16,7 +16,7 @@ export default function Hero() {
       <BlueprintGrid opacity={0.04} />
 
       {/* Decorative MW */}
-      <div className="absolute -bottom-20 -right-20 pointer-events-none opacity-[0.03]">
+      <div className="absolute -bottom-10 right-0 pointer-events-none opacity-[0.03] pr-4 md:pr-10">
         <h1 className="font-display text-[40vw] leading-none text-white select-none">
           MW
         </h1>
@@ -87,14 +87,14 @@ export default function Hero() {
             </MagneticButton>
           </Link>
           
-          <Link href="/work" passHref legacyBehavior>
+          <Link href="/services" passHref legacyBehavior>
             <MagneticButton>
               <a 
                 className="inline-block border border-white text-white px-8 py-4 font-body font-bold tracking-wider text-sm uppercase text-center hover:bg-white hover:text-black transition-colors duration-300"
                 onMouseEnter={() => setCursorType('hover')}
                 onMouseLeave={() => setCursorType('default')}
               >
-                See Our Work
+                See Our Services
               </a>
             </MagneticButton>
           </Link>

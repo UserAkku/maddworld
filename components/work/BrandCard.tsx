@@ -1,0 +1,139 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface BrandCardProps {
+  index: number;
+  number: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  href?: string;
+}
+
+export default function BrandCard({ index, number, name, tagline, description, image, href }: BrandCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isReversed = index % 2 === 1;
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      // Clip-path image reveal
+      gsap.fromTo(
+        card.querySelector('.image-clipper'),
+        { clipPath: 'inset(0 100% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 1.4,
+          ease: 'power4.inOut',
+          scrollTrigger: { trigger: card, start: 'top 65%', toggleActions: 'play none none none' },
+        }
+      );
+
+      // Parallax inside image
+      gsap.fromTo(
+        card.querySelector('.image-inner'),
+        { scale: 1.12 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 1.5 },
+        }
+      );
+
+      // Text stagger
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: card, start: 'top 60%', toggleActions: 'play none none none' },
+      });
+
+      tl.from(card.querySelector('.card-number'), { opacity: 0, y: 20, duration: 0.5 })
+        .from(card.querySelectorAll('.card-name-word'), {
+          yPercent: 110, duration: 0.7, stagger: 0.05, ease: 'power3.out',
+        }, '-=0.2')
+        .from(card.querySelector('.card-tagline'), { opacity: 0, y: 15, duration: 0.5 }, '-=0.3')
+        .from(card.querySelector('.card-description'), { opacity: 0, y: 20, duration: 0.6 }, '-=0.2');
+    }, card);
+
+    return () => ctx.revert();
+  }, []);
+
+  const nameWords = name.split(' ');
+
+  return (
+    <article
+      ref={cardRef}
+      className={`flex flex-col md:flex-row ${isReversed ? 'md:flex-row-reverse' : ''} min-h-screen border-b border-white/10`}
+    >
+      {/* TEXT PANEL - 40% */}
+      <div className="flex flex-col justify-center px-8 md:px-16 py-16 md:py-24 w-full md:w-[40%] gap-6 bg-black">
+        {/* Eyebrow */}
+        <span className="card-number font-body text-white/30 text-xs tracking-[0.3em] uppercase">
+          MADDWORLD
+        </span>
+
+        {/* Brand name with word-by-word reveal */}
+        <h2 className="font-display text-white text-[clamp(3.5rem,6vw,7rem)] leading-none tracking-tight overflow-hidden">
+          {nameWords.map((word, i) => (
+            <span key={i} className="overflow-hidden block">
+              <span className="card-name-word inline-block">{word}</span>
+            </span>
+          ))}
+        </h2>
+
+        {/* Tagline */}
+        <p className="card-tagline font-heading text-white/50 text-sm tracking-[0.2em] uppercase">
+          {tagline}
+        </p>
+
+        {/* Divider */}
+        <div className="w-12 h-px bg-white/20" />
+
+        {/* Description */}
+        <p className="card-description font-body text-white/70 text-base leading-relaxed max-w-[36ch]">
+          {description}
+        </p>
+
+        {/* CTA */}
+        {href && (
+          <a
+            href={href}
+            className="group mt-4 flex items-center gap-3 font-heading text-white text-sm tracking-widest uppercase w-fit"
+          >
+            <span className="group-hover:mr-2 transition-all duration-300">Explore</span>
+            <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
+          </a>
+        )}
+      </div>
+
+      {/* IMAGE PANEL - 60% */}
+      <div className="relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen overflow-hidden bg-black">
+        {/* Clip-path reveal wrapper */}
+        <div className="image-clipper absolute inset-0 overflow-hidden">
+          {/* Inner div for parallax scale */}
+          <div className="image-inner absolute inset-[-10%] will-change-transform">
+            <Image
+              src={image}
+              alt={name}
+              fill
+              className="object-cover grayscale"
+              sizes="(max-width: 768px) 100vw, 60vw"
+              priority={index === 0}
+            />
+            {/* Dark overlay for text legibility */}
+            <div className="absolute inset-0 bg-black/20 pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

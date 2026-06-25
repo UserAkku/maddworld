@@ -74,7 +74,7 @@ export function PlaceholderVisual({
     >
       <span className="absolute -right-[12%] -top-[8%] h-[60%] w-[60%] rounded-full border border-white/25 bg-white/10" />
       <span className="absolute bottom-[15%] left-[10%] h-[46%] w-[46%] rotate-12 border border-white/30 bg-black/10" />
-      <span className="absolute bottom-[7%] right-[10%] font-display text-6xl font-extrabold tracking-[-0.1em] text-white/75">
+      <span className="absolute bottom-[7%] right-[10%] font-display text-4xl md:text-6xl font-extrabold tracking-[-0.1em] text-white/75">
         0{index + 1}
       </span>
     </span>

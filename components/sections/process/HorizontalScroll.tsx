@@ -80,12 +80,6 @@ export default function HorizontalScroll() {
 
                 {/* Content */}
                 <div className="relative z-10 max-w-2xl">
-                  <div className="font-body text-xs tracking-[0.3em] text-g3 mb-4 md:mb-6">
-                    {step.number} / 06
-                  </div>
-                  
-                  <div className="w-[1px] h-12 md:h-16 bg-white mb-4 md:mb-6 origin-top animate-pulse" />
-                  
                   <h2 className="font-display text-5xl md:text-[clamp(60px,8vw,120px)] text-white leading-[0.85] mb-2 md:mb-4">
                     {step.title}
                   </h2>

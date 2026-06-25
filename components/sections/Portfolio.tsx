@@ -64,9 +64,9 @@ export function Portfolio() {
       className="scroll-mt-20 border-y border-border bg-bg-secondary py-16 md:py-24"
     >
       <div className="container-page">
-        <SectionLabel>Our Work</SectionLabel>
+        <SectionLabel>Our Brands</SectionLabel>
         <h2 className="mt-5 whitespace-pre-line font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.065em] sm:text-5xl">
-          Work That Speaks{`\n`}For Itself
+          Brands That Speak{`\n`}For Themselves
         </h2>
         <div
           className="mt-12 inline-flex rounded-full border border-border p-1"

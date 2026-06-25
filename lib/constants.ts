@@ -57,7 +57,7 @@ export const MARKETING_SERVICES = [
     id: 'aeo',
     number: '10',
     name: 'AEO',
-    description: 'Answer Engine Optimization. We position your brand as the answer when people ask questions — on Google, Siri, Alexa.',
+    description: 'Answer Engine Optimization. We position your brand as the answer when people ask questions - on Google, Siri, Alexa.',
   },
   {
     id: 'geo',
@@ -69,7 +69,19 @@ export const MARKETING_SERVICES = [
     id: 'aiso',
     number: '12',
     name: 'AISO',
-    description: 'AI Search Optimization. The next frontier — making your brand visible when AI models like ChatGPT and Gemini answer user queries.',
+    description: 'AI Search Optimization. The next frontier - making your brand visible when AI models like ChatGPT and Gemini answer user queries.',
+  },
+  {
+    id: 'graphic-design',
+    number: '13',
+    name: 'Graphic Design',
+    description: 'Visual communication that captures attention and drives action. We design premium brand identities, marketing assets, and stunning visuals.',
+  },
+  {
+    id: 'video-production',
+    number: '14',
+    name: 'Video Production',
+    description: 'High-impact visual storytelling. From viral short-form social content to full-scale commercial productions.',
   },
 ];
 
@@ -96,7 +108,7 @@ export const DEVELOPMENT_SERVICES = [
     id: 'erp-development',
     number: '04',
     name: 'Custom ERP Development',
-    description: 'Enterprise resource planning systems built specifically for your business operations — no bloat, no compromise.',
+    description: 'Enterprise resource planning systems built specifically for your business operations - no bloat, no compromise.',
   },
   {
     id: 'product-development',
@@ -109,61 +121,54 @@ export const DEVELOPMENT_SERVICES = [
 export const PROCESS_STEPS = [
   {
     number: '01',
-    title: 'DISCOVER',
-    subtitle: 'We listen before we speak',
-    description: 'Deep-dive research into your business, competitors, target audience, and market landscape. No assumptions. Only data and insight.',
-    iconType: 'magnify',
-  },
-  {
-    number: '02',
-    title: 'STRATEGIZE',
+    title: 'STRATEGY',
     subtitle: 'The blueprint is everything',
-    description: 'We architect the full plan — marketing roadmap, technical architecture, timelines, KPIs, and resource allocation. Strategy is where ideas win.',
+    description: 'Deep-dive research into your business and market landscape. We architect the full plan - marketing roadmaps, technical architecture, and KPIs. No assumptions, only insight.',
     iconType: 'flowchart',
   },
   {
+    number: '02',
+    title: 'AUTOMATION',
+    subtitle: 'Systems over manual effort',
+    description: 'We engineer intelligent workflows and systems that run seamlessly in the background. Streamlining your operations to scale effortlessly without adding overhead.',
+    iconType: 'cycle',
+  },
+  {
     number: '03',
-    title: 'CREATE',
+    title: 'CREATION',
     subtitle: 'Build with intention',
-    description: 'Design, develop, write, produce. Every asset and every line of code is built with the strategy as the north star.',
+    description: 'Design, develop, write, produce. Every visual asset and every line of custom code is precision-built with the strategy as our absolute north star.',
     iconType: 'pencil',
   },
   {
     number: '04',
-    title: 'LAUNCH',
+    title: 'EXECUTION',
     subtitle: 'Precision timing. Zero excuses.',
-    description: 'We go live on schedule. Campaigns activate, products ship, platforms deploy. The world sees what we built.',
+    description: 'Flawless implementation of the blueprint. We go live on schedule - campaigns activate, systems deploy, and platforms launch exactly as planned.',
     iconType: 'rocket',
   },
   {
     number: '05',
-    title: 'GROW',
-    subtitle: 'Scale what works',
-    description: 'Data-driven scaling of winning experiments. Double down on what performs. Cut what doesn\'t. Compound the gains.',
+    title: 'GROWTH',
+    subtitle: 'Compound your gains',
+    description: 'Data-driven scaling of winning systems. We double down on what performs and continuously optimize the engine to ensure long-term, exponential growth.',
     iconType: 'trending',
-  },
-  {
-    number: '06',
-    title: 'OPTIMIZE',
-    subtitle: 'Good enough never is',
-    description: 'Continuous improvement loops. A/B tests, performance audits, feedback integration. We build machines that get better over time.',
-    iconType: 'cycle',
   },
 ];
 
 export const PLACEHOLDER_PROJECTS = [
-  { id: 'p1', name: 'Brand Transformation', category: 'MARKETING', year: '2024', size: 'large' },
-  { id: 'p2', name: 'E-Commerce Platform', category: 'DEVELOPMENT', year: '2024', size: 'small' },
-  { id: 'p3', name: 'Growth Campaign', category: 'MARKETING', year: '2024', size: 'small' },
+  { id: 'p1', name: 'LUNA', category: 'MARKETING', year: '2024', size: 'large', image: '/portfolio/images/lunaimg.jpeg' },
+  { id: 'p2', name: 'BUFF & BAE', category: 'MARKETING', year: '2024', size: 'small', image: '/portfolio/images/buff_baeimg.png' },
+  { id: 'p3', name: 'TWEETINDIA', category: 'DEVELOPMENT', year: '2024', size: 'small', image: '/portfolio/images/tweetindiaamdimg.png' },
   { id: 'p4', name: 'Enterprise ERP', category: 'DEVELOPMENT', year: '2023', size: 'medium' },
   { id: 'p5', name: 'SEO Overhaul', category: 'MARKETING', year: '2023', size: 'medium' },
   { id: 'p6', name: 'Mobile App', category: 'DEVELOPMENT', year: '2023', size: 'large' },
 ];
 
 export const STATS = [
-  { target: 50, suffix: '+', label: 'Projects Delivered' },
+  { target: 150, suffix: '+', label: 'Projects Delivered' },
   { target: 12, suffix: '+', label: 'Marketing Services' },
-  { target: 100, suffix: '%', label: 'Client Retention' },
+  { target: 87, suffix: '%', label: 'Client Retention' },
   { target: 2, suffix: '+', label: 'Years of Excellence' },
 ];
 

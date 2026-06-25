@@ -69,14 +69,7 @@ export default function ServicesGrid() {
 
                   <div className="relative z-10 flex flex-col h-full">
                     {/* Top row */}
-                    <div className="flex justify-between items-start mb-8">
-                      <motion.span 
-                        className="font-display text-2xl text-g2"
-                        variants={{ hover: { color: '#000000' } }}
-                        transition={{ duration: 0.1 }}
-                      >
-                        {service.number}
-                      </motion.span>
+                    <div className="flex justify-end items-start mb-8">
                       <motion.span 
                         className="font-body text-[10px] tracking-widest border px-2 py-1 uppercase"
                         variants={{ 
@@ -106,23 +99,6 @@ export default function ServicesGrid() {
                       </motion.p>
                     </div>
 
-                    {/* Arrow */}
-                    <div className="absolute bottom-6 right-6 overflow-hidden w-6 h-6">
-                      <motion.div 
-                        className="absolute inset-0 flex items-center justify-center"
-                        variants={{ hover: { y: '-100%' } }}
-                        initial={{ y: '0%', color: '#777777' }}
-                      >
-                        →
-                      </motion.div>
-                      <motion.div 
-                        className="absolute inset-0 flex items-center justify-center font-bold"
-                        variants={{ hover: { y: '0%' } }}
-                        initial={{ y: '100%', color: '#000000' }}
-                      >
-                        ↗
-                      </motion.div>
-                    </div>
                   </div>
                 </motion.div>
               </motion.div>

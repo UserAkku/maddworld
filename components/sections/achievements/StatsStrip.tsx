@@ -3,8 +3,8 @@
 import CounterNumber from '@/components/ui/CounterNumber';
 
 const ACHIEVEMENTS_STATS = [
-  { target: 50, suffix: '+', label: 'Projects Completed' },
-  { target: 100, suffix: '%', label: 'Client Satisfaction' },
+  { target: 150, suffix: '+', label: 'Projects Delivered' },
+  { target: 87, suffix: '%', label: 'Client Retention' },
   { target: 12, suffix: '', label: 'Services Mastered' },
   { target: 2, suffix: '+', label: 'Years Strong' },
 ];

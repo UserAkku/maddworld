@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -10,7 +11,7 @@ import { useCursorStore } from '@/store/useCursorStore';
 const NAV_LINKS = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
-  { name: 'Work', href: '/work' },
+  { name: 'Brands', href: '/brands' },
   { name: 'Achievements', href: '/achievements' },
   { name: 'Process', href: '/process' },
   { name: 'About', href: '/about' },
@@ -35,20 +36,28 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 w-full z-[100] transition-all duration-300",
-          scrolled ? "bg-black/90 backdrop-blur-sm border-b border-g1" : "bg-transparent border-transparent"
+          "fixed top-0 left-0 right-0 w-full transition-all duration-300",
+          mobileMenuOpen ? "z-[300]" : "z-[100]",
+          scrolled && !mobileMenuOpen ? "bg-black/90 backdrop-blur-sm border-b border-g1" : "bg-transparent border-transparent"
         )}
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 h-20 md:h-24 flex items-center justify-between">
           {/* Logo */}
           <Link 
             href="/"
-            className="font-heading font-bold text-white tracking-[0.08em] text-xl md:text-2xl z-[201] relative"
+            className="z-[201] relative flex items-center"
             onMouseEnter={() => setCursorType('hover')}
             onMouseLeave={() => setCursorType('default')}
             onClick={() => setMobileMenuOpen(false)}
           >
-            MADDWORLD
+            <Image 
+              src="/logos/maddworld-logo-light.svg" 
+              alt="Maddworld" 
+              width={140} 
+              height={32} 
+              className="w-28 md:w-36 h-auto"
+              priority 
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -130,7 +139,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="font-display text-7xl text-white block hover:text-g4 transition-colors"
+                      className="font-display text-5xl md:text-7xl text-white block hover:text-g4 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {link.name}

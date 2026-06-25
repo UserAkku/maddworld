@@ -18,17 +18,17 @@ export default function MarqueeStrip({
   const animationClass = direction === 'left' ? 'marquee-left' : 'marquee-right';
 
   return (
-    <div className="w-full overflow-hidden flex relative group">
+    <div className="w-full overflow-hidden flex group">
       <div 
         className={cn(
-          "flex whitespace-nowrap will-change-transform",
+          "flex shrink-0 whitespace-nowrap will-change-transform",
           animationClass,
           "group-hover:[animation-play-state:paused]"
         )}
       >
         {items.map((item, i) => {
           // If the item is just a separator
-          if (item === '×' || item === '·' || item === '—') {
+          if (item === '×' || item === '·' || item === '-') {
             return (
               <span 
                 key={i} 
@@ -65,13 +65,14 @@ export default function MarqueeStrip({
       {/* Duplicate for seamless loop */}
       <div 
         className={cn(
-          "flex whitespace-nowrap will-change-transform absolute top-0",
-          direction === 'left' ? "left-full marquee-left" : "right-full marquee-right",
+          "flex shrink-0 whitespace-nowrap will-change-transform",
+          animationClass,
           "group-hover:[animation-play-state:paused]"
         )}
+        aria-hidden="true"
       >
         {items.map((item, i) => {
-          if (item === '×' || item === '·' || item === '—') {
+          if (item === '×' || item === '·' || item === '-') {
             return (
               <span 
                 key={`dup-${i}`} 

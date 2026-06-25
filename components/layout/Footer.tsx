@@ -1,16 +1,24 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useCursorStore } from '@/store/useCursorStore';
 
 const NAV_LINKS = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
-  { name: 'Work', href: '/work' },
+  { name: 'Brands', href: '/brands' },
   { name: 'Achievements', href: '/achievements' },
   { name: 'Process', href: '/process' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
+];
+
+const LOGOS = [
+  '/logos/buff&bae-logo-light.svg',
+  '/logos/cue7ven-logo-light.svg',
+  '/logos/healthcityvistaar-logo-light.svg',
+  '/logos/physicswallah-logo-light.svg',
 ];
 
 export default function Footer() {
@@ -21,14 +29,48 @@ export default function Footer() {
       {/* Background decoration */}
       <div className="absolute inset-0 blueprint-grid opacity-[0.02] pointer-events-none" />
 
-      {/* Zone 1: Marquee */}
-      <div className="w-full border-b border-g1 overflow-hidden py-4">
-        <div className="flex whitespace-nowrap animate-[marquee-left_20s_linear_infinite] will-change-transform">
-          {[...Array(6)].map((_, i) => (
-            <span key={i} className="font-display text-4xl md:text-6xl text-g2 mx-4 whitespace-nowrap">
-              MADDWORLD <span className="mx-4 text-g3">·</span> WHERE IDEAS WIN <span className="mx-4 text-g3">·</span>
-            </span>
-          ))}
+      {/* Zone 1: Trust & Logos Marquee */}
+      <div className="w-full border-b border-g1 overflow-hidden pt-12 md:pt-16 pb-8 md:pb-12 flex flex-col group">
+        
+        {/* Trust Text & CTA */}
+        <div className="flex flex-col items-center justify-center gap-6 mb-12 px-6">
+          <p className="font-body text-xs md:text-sm text-g3 tracking-widest uppercase text-center">
+            Trusted by 200+ brands worldwide
+          </p>
+          <Link 
+            href="/contact" 
+            className="font-body text-xs text-white tracking-widest uppercase border border-g2 px-6 py-3 hover:bg-white hover:text-black transition-all"
+            onMouseEnter={() => setCursorType('hover')}
+            onMouseLeave={() => setCursorType('default')}
+          >
+            Book a Call
+          </Link>
+        </div>
+
+        {/* Logos Marquee */}
+        <div className="w-full flex">
+          <div className="flex shrink-0 items-center animate-[marquee-left_25s_linear_infinite] will-change-transform group-hover:[animation-play-state:paused]">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="flex items-center">
+                {LOGOS.map((logo, idx) => (
+                  <div key={idx} className="mx-10 md:mx-16 flex justify-center opacity-40 hover:opacity-100 transition-opacity">
+                    <Image src={logo} alt={`Brand Logo ${idx}`} width={140} height={60} className="object-contain h-[35px] md:h-[45px] w-auto filter grayscale hover:grayscale-0 transition-all" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="flex shrink-0 items-center animate-[marquee-left_25s_linear_infinite] will-change-transform group-hover:[animation-play-state:paused]" aria-hidden="true">
+            {[...Array(4)].map((_, i) => (
+              <div key={`dup-${i}`} className="flex items-center">
+                {LOGOS.map((logo, idx) => (
+                  <div key={`dup-logo-${idx}`} className="mx-10 md:mx-16 flex justify-center opacity-40 hover:opacity-100 transition-opacity">
+                    <Image src={logo} alt={`Brand Logo ${idx}`} width={140} height={60} className="object-contain h-[35px] md:h-[45px] w-auto filter grayscale hover:grayscale-0 transition-all" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

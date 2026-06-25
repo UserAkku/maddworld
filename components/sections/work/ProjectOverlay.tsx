@@ -127,7 +127,7 @@ export default function ProjectOverlay({ isOpen, onClose, projectId, onNext, onP
                   </div>
                   <div className="flex flex-col">
                     <h3 className="font-body text-xs tracking-widest text-g3 uppercase mb-6">03. The Results</h3>
-                    <div className="font-display text-6xl text-white mb-2">300%</div>
+                    <div className="font-display text-4xl md:text-6xl text-white mb-2">300%</div>
                     <p className="font-body text-g4 text-sm leading-relaxed">
                       Increase in qualified lead generation within the first quarter of launch, alongside a 45% reduction in customer acquisition cost.
                     </p>

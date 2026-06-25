@@ -47,7 +47,7 @@ export default function TeamSection() {
                 >
                   <div className="flex-1 bg-[#1a1a1a] flex items-center justify-center mb-6 overflow-hidden relative">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#222] to-[#1a1a1a] opacity-50" />
-                    <span className="font-display text-6xl text-g2 z-10 select-none pointer-events-none">
+                    <span className="font-display text-5xl md:text-6xl text-g2 z-10 select-none pointer-events-none">
                       {member.name.split(' ').map(n => n[0]).join('')}
                     </span>
                   </div>

@@ -129,7 +129,7 @@ export function Hero() {
             className="mt-8 flex flex-wrap gap-3"
           >
             <Button href="#portfolio">
-              See Our Work <ArrowDownRight size={16} className="ml-1" />
+              See Our Brands <ArrowDownRight size={16} className="ml-1" />
             </Button>
             <Button href="#contact" variant="secondary">
               Get In Touch
