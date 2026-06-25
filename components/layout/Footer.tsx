@@ -109,12 +109,12 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <h3 className="font-body text-xs text-g3 uppercase tracking-widest mb-2">Contact</h3>
             <a 
-              href="mailto:hello@maddworld.in"
+              href="mailto:Development@madworldd.com"
               className="font-body text-g4 hover:text-white transition-colors text-sm"
               onMouseEnter={() => setCursorType('hover')}
               onMouseLeave={() => setCursorType('default')}
             >
-              hello@maddworld.in
+              Development@madworldd.com
             </a>
             <div className="flex gap-6 mt-4">
               <a href="#" className="font-body text-g4 hover:text-white text-sm" onMouseEnter={() => setCursorType('hover')} onMouseLeave={() => setCursorType('default')}>Instagram</a>

@@ -186,8 +186,8 @@ export const VALUES = [
 ];
 
 export const CONTACT = {
-  email: 'hello@maddworld.in',
-  whatsapp: 'https://wa.me/91XXXXXXXXXX',
+  email: 'Development@madworldd.com',
+  whatsapp: 'https://wa.me/918429396923',
   instagram: 'https://instagram.com/maddworld',
   linkedin: 'https://linkedin.com/company/maddworld',
   twitter: 'https://twitter.com/maddworld',

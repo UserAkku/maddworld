@@ -14,9 +14,10 @@ interface BrandCardProps {
   description: string;
   image: string;
   href?: string;
+  objectPosition?: string;
 }
 
-export default function BrandCard({ index, number, name, tagline, description, image, href }: BrandCardProps) {
+export default function BrandCard({ index, number, name, tagline, description, image, href, objectPosition }: BrandCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isReversed = index % 2 === 1;
 
@@ -126,8 +127,10 @@ export default function BrandCard({ index, number, name, tagline, description, i
               alt={name}
               fill
               className="object-cover grayscale"
+              style={{ objectPosition: objectPosition || 'center' }}
               sizes="(max-width: 768px) 100vw, 60vw"
               priority={index === 0}
+              quality={100}
             />
             {/* Dark overlay for text legibility */}
             <div className="absolute inset-0 bg-black/20 pointer-events-none" />

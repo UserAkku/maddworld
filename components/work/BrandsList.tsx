@@ -16,6 +16,7 @@ const BRANDS = [
     description:
       "A fragrance brand isn't just bottled notes; it's the invisible aura a person leaves behind. We crafted Buff & Bae's identity from the ground up, designing a visual and narrative language that captures the essence of luxury, memory, and undeniable presence.",
     image: '/portfolio/images/buff_baeimg.png',
+    objectPosition: 'center 20%',
   },
   {
     number: '03',

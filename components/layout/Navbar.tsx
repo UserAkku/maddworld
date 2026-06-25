@@ -160,7 +160,7 @@ export default function Navbar() {
             >
               <div className="h-[1px] w-full bg-g1" />
               <div className="flex justify-between items-center font-body text-sm text-g4">
-                <a href="mailto:hello@maddworld.in" className="hover:text-white transition-colors">hello@maddworld.in</a>
+                <a href="mailto:Development@madworldd.com" className="hover:text-white transition-colors">Development@madworldd.com</a>
                 <div className="flex gap-4">
                   <a href="#" className="hover:text-white transition-colors">IG</a>
                   <a href="#" className="hover:text-white transition-colors">LI</a>

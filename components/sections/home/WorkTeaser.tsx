@@ -80,6 +80,8 @@ export default function WorkTeaser() {
                         alt={project.name}
                         fill
                         className="object-cover grayscale opacity-60"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        quality={100}
                       />
                     </div>
                   ) : (
