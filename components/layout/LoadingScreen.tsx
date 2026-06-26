@@ -49,12 +49,12 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           <div className="relative z-10 flex flex-col items-center justify-center h-full">
             {/* MW Monogram phase 2 */}
             <motion.div
-              className="text-[120px] font-display text-white leading-none"
+              className="text-5xl md:text-[100px] font-display text-white leading-none text-center px-4"
               initial={{ clipPath: 'inset(100% 0 0 0)' }}
               animate={{ clipPath: 'inset(0% 0 0 0)' }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: skip ? 0 : 0.5 }}
             >
-              MW
+              MADDWORLD
             </motion.div>
 
             {/* MADDWORLD Subtitle phase 3 */}
