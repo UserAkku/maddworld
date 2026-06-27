@@ -207,7 +207,7 @@ export const CONTACT = {
   email: 'Development@madworldd.com',
   marketingEmail: 'Marketing@madworldd.com',
   whatsapp: 'https://wa.me/918429396923',
-  instagram: '/',
-  linkedin: '/',
-  twitter: '/',
+  instagram: 'https://www.madworldd.com/',
+  linkedin: 'https://www.madworldd.com/',
+  twitter: 'https://www.madworldd.com/',
 };

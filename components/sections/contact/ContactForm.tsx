@@ -252,13 +252,13 @@ export default function ContactForm() {
             {/* Email - Development */}
             <a 
               href={`mailto:${CONTACT.email}`}
-              className="flex items-center gap-4 text-g4 hover:text-white transition-colors group mb-6"
+              className="flex flex-col text-g4 hover:text-white transition-colors group mb-6"
               onMouseEnter={() => setCursorType('hover')}
               onMouseLeave={() => setCursorType('default')}
             >
-              <Mail size={20} className="shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1">Development</span>
+              <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1 ml-9">Development</span>
+              <div className="flex items-center gap-4">
+                <Mail size={20} className="shrink-0" />
                 <span className="font-body text-base md:text-lg border-b border-transparent group-hover:border-white transition-colors pb-1">
                   {CONTACT.email}
                 </span>
@@ -268,13 +268,13 @@ export default function ContactForm() {
             {/* Email - Marketing */}
             <a 
               href={`mailto:${CONTACT.marketingEmail}`}
-              className="flex items-center gap-4 text-g4 hover:text-white transition-colors group mb-6"
+              className="flex flex-col text-g4 hover:text-white transition-colors group mb-6"
               onMouseEnter={() => setCursorType('hover')}
               onMouseLeave={() => setCursorType('default')}
             >
-              <Mail size={20} className="shrink-0 opacity-0" /> {/* Hidden icon for alignment */}
-              <div className="flex flex-col">
-                <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1">Marketing & Inquiries</span>
+              <span className="font-body text-xs text-g3 uppercase tracking-widest mb-1 ml-9">Marketing & Inquiries</span>
+              <div className="flex items-center gap-4">
+                <Mail size={20} className="shrink-0" />
                 <span className="font-body text-base md:text-lg border-b border-transparent group-hover:border-white transition-colors pb-1">
                   {CONTACT.marketingEmail}
                 </span>

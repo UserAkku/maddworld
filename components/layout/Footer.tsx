@@ -15,10 +15,15 @@ const NAV_LINKS = [
 ];
 
 const LOGOS = [
-  '/logos/buff&bae-logo-light.svg',
-  '/logos/cue7ven-logo-light.svg',
-  '/logos/healthcityvistaar-logo-light.svg',
-  '/logos/physicswallah-logo-light.svg',
+  { src: '/logos/buff&bae-logo-light.svg', className: 'h-[30px] md:h-[40px]' },
+  { src: '/logos/cue7ven-logo-light.svg', className: 'h-[30px] md:h-[40px]' },
+  { src: '/logos/healthcityvistaar-logo-light.svg', className: 'h-[35px] md:h-[45px]' },
+  { src: '/logos/physicswallah-logo-light.svg', className: 'h-[35px] md:h-[45px]' },
+  { src: '/logos/carmell.webp', className: 'h-[18px] md:h-[26px]' },
+  { src: '/logos/elevai.avif', className: 'h-[18px] md:h-[24px]' },
+  { src: '/logos/artifactinteriors.png', className: 'h-[45px] md:h-[60px] scale-[1.4]' },
+  { src: '/logos/bandhanam.png', className: 'h-[45px] md:h-[60px] scale-[1.4]' },
+  { src: '/logos/igreenvolt.webp', className: 'h-[30px] md:h-[40px]' },
 ];
 
 export default function Footer() {
@@ -54,7 +59,7 @@ export default function Footer() {
               <div key={i} className="flex items-center">
                 {LOGOS.map((logo, idx) => (
                   <div key={idx} className="mx-10 md:mx-16 flex justify-center opacity-40 hover:opacity-100 transition-opacity">
-                    <Image src={logo} alt={`Brand Logo ${idx}`} width={140} height={60} className="object-contain h-[35px] md:h-[45px] w-auto filter grayscale hover:grayscale-0 transition-all" />
+                    <Image src={logo.src} alt={`Brand Logo ${idx}`} width={240} height={100} className={`object-contain w-auto brightness-0 invert transition-all ${logo.className}`} />
                   </div>
                 ))}
               </div>
@@ -65,7 +70,7 @@ export default function Footer() {
               <div key={`dup-${i}`} className="flex items-center">
                 {LOGOS.map((logo, idx) => (
                   <div key={`dup-logo-${idx}`} className="mx-10 md:mx-16 flex justify-center opacity-40 hover:opacity-100 transition-opacity">
-                    <Image src={logo} alt={`Brand Logo ${idx}`} width={140} height={60} className="object-contain h-[35px] md:h-[45px] w-auto filter grayscale hover:grayscale-0 transition-all" />
+                    <Image src={logo.src} alt={`Brand Logo ${idx}`} width={240} height={100} className={`object-contain w-auto brightness-0 invert transition-all ${logo.className}`} />
                   </div>
                 ))}
               </div>
