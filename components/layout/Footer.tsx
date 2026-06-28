@@ -24,6 +24,7 @@ const LOGOS = [
   { src: '/logos/artifactinteriors.png', className: 'h-[45px] md:h-[60px] scale-[1.4]' },
   { src: '/logos/bandhanam.png', className: 'h-[45px] md:h-[60px] scale-[1.4]' },
   { src: '/logos/igreenvolt.webp', className: 'h-[30px] md:h-[40px]' },
+  { src: '/logos/tatahitachi.png', className: 'h-[30px] md:h-[40px]' },
 ];
 
 export default function Footer() {
