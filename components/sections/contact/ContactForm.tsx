@@ -54,7 +54,7 @@ export default function ContactForm() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "6218e520-aee3-4b47-8915-3cde7e679b5c",
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "",
           subject: "New Project Inquiry from Maddworld Website",
           from_name: "Maddworld Website",
           Name: data.name,
