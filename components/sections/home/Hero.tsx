@@ -11,17 +11,17 @@ import ParticleText from '@/components/ui/ParticleText';
 const PHASES_DESKTOP = [
   "",
   "WHERE",
-  "IDEA WINS",
+  "IDEAS WIN",
   "MADDWORLD",
-  "WHERE IDEA WINS"
+  "WHERE IDEAS WIN"
 ];
 
 const PHASES_MOBILE = [
   "",
   "WHERE",
-  "IDEA\nWINS",
+  "IDEAS\nWIN",
   "MADDWORLD",
-  "WHERE\nIDEA\nWINS"
+  "WHERE\nIDEAS\nWIN"
 ];
 
 export default function Hero() {
