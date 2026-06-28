@@ -177,7 +177,7 @@ export const PROCESS_STEPS = [
 export const PLACEHOLDER_PROJECTS = [
   { id: 'p1', name: 'LUNA', category: 'MARKETING', year: '2024', size: 'large', image: '/portfolio/images/lunaimg.jpeg', objectPosition: 'center 30%' },
   { id: 'p2', name: 'BUFF & BAE', category: 'MARKETING', year: '2024', size: 'small', image: '/portfolio/images/buff_baeimg.png', objectPosition: 'center 20%' },
-  { id: 'p3', name: 'TWEET INDIA', category: 'DEVELOPMENT', year: '2024', size: 'small', image: '/portfolio/images/tweetindiaamdimg.png' },
+  { id: 'p3', name: 'TWEET INDIA', category: 'DEVELOPMENT', year: '2024', size: 'small', image: '/portfolio/images/tweetindiaiamdmg.png', objectFit: 'contain' },
   { id: 'p4', name: 'Enterprise ERP', category: 'DEVELOPMENT', year: '2023', size: 'medium' },
   { id: 'p5', name: 'SEO Overhaul', category: 'MARKETING', year: '2023', size: 'medium' },
   { id: 'p6', name: 'Mobile App', category: 'DEVELOPMENT', year: '2023', size: 'large' },

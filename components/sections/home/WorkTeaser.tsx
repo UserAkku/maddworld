@@ -68,7 +68,7 @@ export default function WorkTeaser() {
               <MagneticButton strength={0.15} className="block w-full h-full">
                 <Link
                   href="/brands"
-                  className="block relative w-full aspect-[4/3] bg-[#111] overflow-hidden border border-g1 group"
+                  className="block relative w-full aspect-[4/3] bg-black overflow-hidden border border-g1 group"
                   onMouseEnter={() => setCursorType('view')}
                   onMouseLeave={() => setCursorType('default')}
                 >
@@ -79,7 +79,7 @@ export default function WorkTeaser() {
                         src={project.image}
                         alt={project.name}
                         fill
-                        className="object-cover grayscale opacity-60"
+                        className={`grayscale opacity-60 ${(project as any).objectFit === 'contain' ? 'object-contain' : 'object-cover'}`}
                         style={{ objectPosition: (project as any).objectPosition || 'center' }}
                         sizes="(max-width: 768px) 100vw, 33vw"
                         quality={100}

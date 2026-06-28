@@ -15,9 +15,10 @@ interface BrandCardProps {
   image: string;
   href?: string;
   objectPosition?: string;
+  objectFit?: 'cover' | 'contain';
 }
 
-export default function BrandCard({ index, number, name, tagline, description, image, href, objectPosition }: BrandCardProps) {
+export default function BrandCard({ index, number, name, tagline, description, image, href, objectPosition, objectFit = 'cover' }: BrandCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isReversed = index % 2 === 1;
 
@@ -121,12 +122,12 @@ export default function BrandCard({ index, number, name, tagline, description, i
         {/* Clip-path reveal wrapper */}
         <div className="image-clipper absolute inset-0 overflow-hidden">
           {/* Inner div for parallax scale */}
-          <div className="image-inner absolute inset-[-10%] will-change-transform">
+          <div className={`image-inner absolute will-change-transform ${objectFit === 'contain' ? 'inset-0' : 'inset-[-10%]'}`}>
             <Image
               src={image}
               alt={name}
               fill
-              className="object-cover grayscale"
+              className={`grayscale ${objectFit === 'contain' ? 'object-contain' : 'object-cover'}`}
               style={{ objectPosition: objectPosition || 'center' }}
               sizes="(max-width: 768px) 100vw, 60vw"
               priority={index === 0}

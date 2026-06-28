@@ -25,7 +25,8 @@ const BRANDS = [
     tagline: 'Software for the Supply Chain.',
     description:
       "When healthcare depends on distribution, generic templates don't cut it. We engineered a custom ERP and software ecosystem for Tweet India Pharma, streamlining complex pharmaceutical supply chains. Precision-built systems for scale, compliance, and flawless operational velocity.",
-    image: '/portfolio/images/tweetindiaamdimg.png',
+    image: '/portfolio/images/tweetindiaiamdmg.png',
+    objectFit: 'contain' as const,
   },
 ];
 
