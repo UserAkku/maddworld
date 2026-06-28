@@ -69,6 +69,7 @@ export default function WorkTeaser() {
                 <Link
                   href="/brands"
                   className="block relative w-full aspect-[4/3] bg-black overflow-hidden border border-g1 group"
+                  onClick={() => window.scrollTo(0, 0)}
                   onMouseEnter={() => setCursorType('view')}
                   onMouseLeave={() => setCursorType('default')}
                 >
