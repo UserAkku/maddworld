@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, Syne, Space_Grotesk } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import RootProviders from '@/components/layout/RootProviders';
 import './globals.css';
 
