@@ -68,11 +68,6 @@ export default function WorkTeaser() {
               <MagneticButton strength={0.15} className="block w-full h-full">
                 <Link
                   href="/brands"
-                  scroll={true}
-                  onClick={() => {
-                    // Force browser to scroll to top explicitly
-                    window.scrollTo({ top: 0, left: 0 });
-                  }}
                   className="block relative w-full aspect-[4/3] bg-[#111] overflow-hidden border border-g1 group"
                   onMouseEnter={() => setCursorType('view')}
                   onMouseLeave={() => setCursorType('default')}
