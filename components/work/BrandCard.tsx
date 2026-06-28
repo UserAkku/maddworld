@@ -77,7 +77,7 @@ export default function BrandCard({ index, number, name, tagline, description, i
       className={`flex flex-col md:flex-row ${isReversed ? 'md:flex-row-reverse' : ''} min-h-screen border-b border-white/10`}
     >
       {/* TEXT PANEL - 40% */}
-      <div className="flex flex-col justify-center px-8 md:px-16 py-16 md:py-24 w-full md:w-[40%] gap-6 bg-black">
+      <div className="order-2 md:order-none flex flex-col justify-center px-8 md:px-16 py-16 md:py-24 w-full md:w-[40%] gap-6 bg-black">
         {/* Eyebrow */}
         <span className="card-number font-body text-white/30 text-xs tracking-[0.3em] uppercase">
           MADDWORLD
@@ -118,7 +118,7 @@ export default function BrandCard({ index, number, name, tagline, description, i
       </div>
 
       {/* IMAGE PANEL - 60% */}
-      <div className="relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen overflow-hidden bg-black">
+      <div className="order-1 md:order-none relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen overflow-hidden bg-black">
         {/* Clip-path reveal wrapper */}
         <div className="image-clipper absolute inset-0 overflow-hidden">
           {/* Inner div for parallax scale */}

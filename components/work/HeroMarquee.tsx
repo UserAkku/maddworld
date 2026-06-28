@@ -48,7 +48,7 @@ export default function HeroMarquee() {
   return (
     <section
       ref={scopeRef}
-      className="relative w-full pt-36 md:pt-44 pb-24 bg-black px-6 md:px-12 lg:px-20 border-b border-white/10"
+      className="relative w-full overflow-hidden pt-36 md:pt-44 pb-24 bg-black px-6 md:px-12 lg:px-20 border-b border-white/10"
     >
       <div className="max-w-[1440px] mx-auto w-full">
         {ROWS.map((row, i) => (

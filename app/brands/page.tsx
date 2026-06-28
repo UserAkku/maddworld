@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BrandsPage() {
   return (
     <PageTransition>
-      <main className="bg-black min-h-screen">
+      <main className="bg-black min-h-screen overflow-x-hidden w-full">
         <HeroMarquee />
         <BrandsList />
       </main>

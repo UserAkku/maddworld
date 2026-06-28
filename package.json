@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
+    "@next/third-parties": "^14.2.35",
     "@studio-freight/lenis": "^1.0.42",
     "@types/nodemailer": "^8.0.1",
     "autoprefixer": "^10.5.0",
