@@ -75,7 +75,7 @@ export default function BrandCard({ index, number, name, tagline, description, i
   return (
     <article
       ref={cardRef}
-      className={`flex flex-col md:flex-row ${isReversed ? 'md:flex-row-reverse' : ''} min-h-screen border-b border-white/10`}
+      className={`flex flex-col md:flex-row ${isReversed ? 'md:flex-row-reverse' : ''} md:min-h-screen border-b border-white/10`}
     >
       {/* TEXT PANEL - 40% */}
       <div className="order-2 md:order-none flex flex-col justify-center px-8 md:px-16 py-16 md:py-24 w-full md:w-[40%] gap-6 bg-black">
@@ -119,9 +119,9 @@ export default function BrandCard({ index, number, name, tagline, description, i
       </div>
 
       {/* IMAGE PANEL - 60% */}
-      <div className="order-1 md:order-none relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen overflow-hidden bg-black">
+      <div className={`order-1 md:order-none relative w-full md:w-[60%] flex flex-col justify-center overflow-hidden bg-black ${mockup === 'browser' ? 'py-12 md:py-0' : 'min-h-[50vh]'} md:min-h-screen`}>
         {/* Clip-path reveal wrapper */}
-        <div className="image-clipper absolute inset-0 overflow-hidden flex items-center justify-center p-8 md:p-16 lg:p-24">
+        <div className={`image-clipper ${mockup === 'browser' ? 'relative w-full px-6 md:p-16 lg:p-24' : 'absolute inset-0'} overflow-hidden flex items-center justify-center`}>
           {mockup === 'browser' ? (
             <div className="image-inner relative w-full rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl flex flex-col will-change-transform" style={{ aspectRatio: '16/10' }}>
               {/* Browser Bar */}
