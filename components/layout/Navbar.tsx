@@ -122,13 +122,13 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-[200] bg-black blueprint-grid flex flex-col justify-center px-6 md:px-12"
+            className="fixed inset-0 z-[200] bg-black blueprint-grid flex flex-col pt-[120px] md:pt-[140px] pb-8 px-6 md:px-12 overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <nav className="flex flex-col gap-6 mt-20">
+            <nav className="flex flex-col gap-6">
               {NAV_LINKS.map((link, i) => (
                 <div key={link.name} className="overflow-hidden">
                   <motion.div

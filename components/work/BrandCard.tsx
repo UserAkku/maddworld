@@ -16,9 +16,10 @@ interface BrandCardProps {
   href?: string;
   objectPosition?: string;
   objectFit?: 'cover' | 'contain';
+  mockup?: 'browser' | 'none';
 }
 
-export default function BrandCard({ index, number, name, tagline, description, image, href, objectPosition, objectFit = 'cover' }: BrandCardProps) {
+export default function BrandCard({ index, number, name, tagline, description, image, href, objectPosition, objectFit = 'cover', mockup = 'none' }: BrandCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isReversed = index % 2 === 1;
 
@@ -120,22 +121,44 @@ export default function BrandCard({ index, number, name, tagline, description, i
       {/* IMAGE PANEL - 60% */}
       <div className="order-1 md:order-none relative w-full md:w-[60%] min-h-[50vh] md:min-h-screen overflow-hidden bg-black">
         {/* Clip-path reveal wrapper */}
-        <div className="image-clipper absolute inset-0 overflow-hidden">
-          {/* Inner div for parallax scale */}
-          <div className={`image-inner absolute will-change-transform ${objectFit === 'contain' ? 'inset-0' : 'inset-[-10%]'}`}>
-            <Image
-              src={image}
-              alt={name}
-              fill
-              className={`grayscale ${objectFit === 'contain' ? 'object-contain' : 'object-cover'}`}
-              style={{ objectPosition: objectPosition || 'center' }}
-              sizes="(max-width: 768px) 100vw, 60vw"
-              priority={index === 0}
-              quality={100}
-            />
-            {/* Dark overlay for text legibility */}
-            <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-          </div>
+        <div className="image-clipper absolute inset-0 overflow-hidden flex items-center justify-center p-8 md:p-16 lg:p-24">
+          {mockup === 'browser' ? (
+            <div className="image-inner relative w-full rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl flex flex-col will-change-transform" style={{ aspectRatio: '16/10' }}>
+              {/* Browser Bar */}
+              <div className="flex items-center gap-2 px-4 py-3 bg-[#1a1a1a] border-b border-white/5 shrink-0">
+                <div className="w-3 h-3 rounded-full bg-white/20" />
+                <div className="w-3 h-3 rounded-full bg-white/20" />
+                <div className="w-3 h-3 rounded-full bg-white/20" />
+              </div>
+              {/* Image Content */}
+              <div className="relative flex-1 w-full bg-black">
+                <Image
+                  src={image}
+                  alt={name}
+                  fill
+                  className="grayscale object-cover object-top"
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  priority={index === 0}
+                  quality={100}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className={`image-inner absolute will-change-transform ${objectFit === 'contain' ? 'inset-0' : 'inset-[-10%]'}`}>
+              <Image
+                src={image}
+                alt={name}
+                fill
+                className={`grayscale ${objectFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                style={{ objectPosition: objectPosition || 'center' }}
+                sizes="(max-width: 768px) 100vw, 60vw"
+                priority={index === 0}
+                quality={100}
+              />
+              {/* Dark overlay for text legibility */}
+              <div className="absolute inset-0 bg-black/20 pointer-events-none" />
+            </div>
+          )}
         </div>
       </div>
     </article>

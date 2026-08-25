@@ -28,6 +28,15 @@ const BRANDS = [
     image: '/portfolio/images/tweetindiaiamdmg.png',
     objectFit: 'contain' as const,
   },
+  {
+    number: '04',
+    name: 'MAISON RIVINA',
+    tagline: 'Elevating Everyday Essentials.',
+    description:
+      "Maison Rivina sets a new standard for premium menswear. From meticulously crafted shirts and trousers to versatile collar t-shirts, we helped build a digital presence and brand identity that embodies refined comfort and timeless style for the modern wardrobe.",
+    image: '/portfolio/images/MaisonRivina.png',
+    mockup: 'browser' as const,
+  },
 ];
 
 export default function BrandsList() {
